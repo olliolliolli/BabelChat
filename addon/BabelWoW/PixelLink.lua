@@ -110,6 +110,7 @@ f:SetScript("OnEvent", function(_, event, text, author, _, _, _, _, _, num, chan
   end
   if issecretvalue and (issecretvalue(text) or issecretvalue(author)) then return end
   local typ = event:sub(10)
+  if typ == "CHANNEL" and ns.CollectOnly and ns.CollectOnly(chan) then return end   -- joined only for the collection
   local lang = author and ns.UserLang and ns.UserLang(author) or ""
   if issecretvalue and issecretvalue(guid) then guid = nil end
   ns.LinkSend("C", typ, typ == "CHANNEL" and num or "", typ == "CHANNEL" and chan or "", author or "", lang or "", text, classColor(guid))

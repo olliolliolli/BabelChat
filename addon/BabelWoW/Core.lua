@@ -7,7 +7,7 @@
 -- translation is done by the BabelChat program on the PC.
 local ADDON, ns = ...
 local PREFIX = "BabelWoW"
-local VER = "0.3.4"
+local VER = "0.3.5"
 ns.VER = VER
 local ICON = "|TInterface\\AddOns\\BabelWoW\\icon:12:12|t"
 local LOCALE = {enUS = "en", enGB = "en", deDE = "de", frFR = "fr", esES = "es", esMX = "es", itIT = "it", ptBR = "pt", ptPT = "pt", ruRU = "ru", plPL = "pl"}

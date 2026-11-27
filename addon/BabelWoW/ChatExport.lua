@@ -109,3 +109,75 @@ f:SetScript("OnEvent", function(_, e)
     pcall(snapshot)
   end
 end)
+
+-- ---------------------------------------------------------------------------------------------
+-- Chat collection for training BabelChat's own translator (user's request, 2026-11-28): every new
+-- unique message of the public chats, /say, /yell, guild, party and raid is kept in BabelWoWDB.collect
+-- (the game writes it to disk on /reload and logout). Whispers are private: not collected.
+-- The addon also joins a few channels where people talk (World, NewcomerChat, OOC) while the game
+-- has free channel slots; it keeps them out of the chat tabs and hides their join notices.
+local COLLECT_EVENTS = {"CHAT_MSG_CHANNEL", "CHAT_MSG_SAY", "CHAT_MSG_YELL", "CHAT_MSG_GUILD", "CHAT_MSG_OFFICER",
+  "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER", "CHAT_MSG_INSTANCE_CHAT",
+  "CHAT_MSG_INSTANCE_CHAT_LEADER", "CHAT_MSG_EMOTE"}
+local EXTRA = {"World", "NewcomerChat", "OOC"}
+local MAX_KEEP = 40000
+local seen, ours = {}, {}
+function ns.CollectOnly(chanName) return type(chanName) == "string" and ours[chanName:lower()] == true end
+local function collectOn() local DB = BabelWoWDB; return DB and DB.collectOff ~= true end
+local function key(t) return (t:lower():gsub("%d+", "#"):gsub("%s+", " ")) end
+
+local function joinExtra()
+  if not collectOn() or InCombatLockdown() or not JoinTemporaryChannel or not GetChannelName then return end
+  for _, name in ipairs(EXTRA) do
+    local id = GetChannelName(name)
+    if not id or id == 0 then
+      local ok = pcall(JoinTemporaryChannel, name)
+      if ok then
+        ours[name:lower()] = true
+        -- not in any chat tab: the user's chat stays as it was
+        for i = 1, (NUM_CHAT_WINDOWS or 10) do
+          local cf = _G["ChatFrame" .. i]
+          if cf and ChatFrame_RemoveChannel then pcall(ChatFrame_RemoveChannel, cf, name) end
+        end
+      end
+    end
+  end
+end
+
+local cf = CreateFrame("Frame")
+for _, ev in ipairs(COLLECT_EVENTS) do pcall(cf.RegisterEvent, cf, ev) end
+cf:RegisterEvent("PLAYER_ENTERING_WORLD")
+cf:SetScript("OnEvent", function(_, e, text, author, _, _, _, _, _, num, chanName)
+  if e == "PLAYER_ENTERING_WORLD" then
+    local DB = BabelWoWDB; if not DB then return end
+    DB.collect = DB.collect or {}
+    if not DB.collectSeen then   -- the keys of what is already kept (survives /reload through the list itself)
+      for _, r in ipairs(DB.collect) do if r.m then seen[key(r.m)] = true end end
+    end
+    C_Timer.After(8, joinExtra)
+    if not cf.ticker then cf.ticker = C_Timer.NewTicker(120, joinExtra) end
+    return
+  end
+  local DB = BabelWoWDB
+  if not collectOn() or type(text) ~= "string" or text == "" then return end
+  if issecretvalue and (issecretvalue(text) or issecretvalue(author)) then return end
+  local k = key(text)
+  if seen[k] then return end
+  seen[k] = true
+  DB.collect = DB.collect or {}
+  if #DB.collect >= MAX_KEEP then return end
+  local where = e:sub(10)
+  if where == "CHANNEL" then where = tostring(chanName or num or "") end
+  DB.collect[#DB.collect + 1] = {t = time(), c = where, a = author, m = text}
+end)
+
+-- join notices of the channels we joined ourselves are not shown
+if ChatFrame_AddMessageEventFilter then
+  ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL_NOTICE", function(_, _, _, _, _, _, _, _, _, _, chanName)
+    return type(chanName) == "string" and ours[chanName:lower()] == true
+  end)
+  -- and their messages stay out of the chat tabs even if the game shows a channel in a new tab
+  ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL", function(_, _, _, _, _, _, _, _, _, _, chanName)
+    return type(chanName) == "string" and ours[chanName:lower()] == true
+  end)
+end
