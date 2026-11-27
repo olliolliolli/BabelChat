@@ -10,7 +10,7 @@ It has two parts:
   and passes new chat lines to the program (see *How the text gets out of the game*).
 - **BabelChat** (`app/`) — a Windows program: a window in the look of the game chat that sits over
   it and shows every message with its translation. Translation is done **offline on the PC**
-  (Argos Translate / OpenNMT models via CTranslate2): no online services, no keys.
+  with a small local language model (Gemma 3 4B via llama.cpp, on the PC's video card) that writes like players do, and Argos Translate / OpenNMT models as a fallback: no online services, no keys.
 
 ## What it does and does not do
 

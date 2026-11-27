@@ -281,3 +281,31 @@ def translate(text, dst, src=None, trace=None):
         out = re.sub('(?i)' + rx, lambda m, v=v: v, out)
     tr['why'] = 'ok'
     return out
+
+# ---------- notes for the language model (llm.py): the names and terms of this message ----------
+def hints(text, dst):
+    """'IF -> Стальгорн', 'Tanaris: keep the English name' ... for the game words found in the text"""
+    seen, notes = set(), []
+    rxs = ([_abbr_rx] if _abbr_rx else []) + [keep_rx()]
+    for rx in rxs:
+        for m in rx.finditer(text):
+            w = m.group(0); k = w.lower()
+            if k in seen: continue
+            seen.add(k)
+            g = GLOSS.get(k) or GLOSS.get(k.removeprefix('the '))
+            if not g or (w.upper() in ABBR and w != w.upper()): continue
+            place = k in PLACES or k.removeprefix('the ') in PLACES
+            if place and dst in NO_OFFICIAL: notes.append('%s: keep it in English as written' % w)
+            elif g.get(dst) and g[dst].lower() != k: notes.append('%s -> %s' % (w, g[dst]))
+    # the meaning of slang and abbreviations in the message (the model mixed up WTB and WTS)
+    src = detect(text)
+    sl = dict(SLANG.get(src, {})); sl.update(USER['slang'].get(src, {}))
+    low = text.lower()
+    for k, v in sorted(sl.items(), key=lambda p: -len(p[0])):
+        if len(notes) >= 16: break
+        if k in seen or len(k) > 12: continue
+        if re.search(r'(?<![\w#])' + re.escape(k) + r'(?![\w])', low):
+            seen.add(k); notes.append('%s means "%s"' % (k.upper() if len(k) <= 4 else k, v))
+    for w in ('greed', 'need'):   # loot rolls stay as in the game
+        if re.search(r'\b%s\b' % w, low) and 'roll' in low: notes.append('%s roll: keep the word %s' % (w.title(), w.title()))
+    return notes[:16]

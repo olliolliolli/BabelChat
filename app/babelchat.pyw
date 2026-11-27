@@ -9,7 +9,7 @@ typing, Enter and every command stay in the game. Optional input bar: type in yo
 the translation is copied to the clipboard - paste it in the game (Enter, Ctrl+V)."""
 import os, re, sys, json, glob, time, queue, threading, tkinter as tk
 from tkinter import font as tkfont
-import bc_art, bc_i18n, engine, offline, pixlink
+import bc_art, bc_i18n, engine, offline, pixlink, llm
 
 VERSION = '0.4.0'
 APP = os.path.join(os.environ.get('APPDATA', '.'), 'BabelChat')
@@ -217,6 +217,8 @@ class App:
             self.link = pixlink.Link(lambda rec: self.q.put(('link', rec)))
             # the model for your language is fetched at start (others when needed)
             if self.lang != 'en': self.engine.prefetch(('en', self.lang))
+            # the live translator (local language model): downloaded once, started in the background
+            self.engine.enable_llm(CFG.get('llm', True))
         r.after(100, self.pump)
         r.after(300, lambda: (self.no_activate(True), self.round_corners()))
 
@@ -330,6 +332,8 @@ class App:
 
     def status_text(self):
         if engine.STATUS['dl']: return self.L('dl') % tuple(engine.STATUS['dl'])
+        if llm.STATUS['dl']: return self.L('dl_llm') % tuple(llm.STATUS['dl'])
+        if llm.STATUS['state'] == 'starting': return self.L('llm_start')
         return engine.STATUS['dict_err'] or ''
 
     def layout(self):
@@ -524,6 +528,7 @@ class App:
         self.stv = tk.BooleanVar(value=CFG.get('stamps', True)); m.add_checkbutton(label=self.L('m_stamps'), variable=self.stv, command=self.set_stamps)
         self.inv = tk.BooleanVar(value=self.input_on); m.add_checkbutton(label=self.L('m_input'), variable=self.inv, command=self.set_input)
         self.ouv = tk.BooleanVar(value=bool(CFG.get('only_users'))); m.add_checkbutton(label=self.L('m_only'), variable=self.ouv, command=self.set_only)
+        self.llv = tk.BooleanVar(value=CFG.get('llm', True)); m.add_checkbutton(label=self.L('m_llm'), variable=self.llv, command=self.set_llm)
         m.add_separator()
         m.add_command(label=self.L('m_reload'), command=self.reload_tabs)
         m.add_command(label=self.L('m_folder'), command=self.open_folder)
@@ -597,6 +602,9 @@ class App:
         if not on and self.focused(): self.back_to_game()
         self.input_on = CFG['input'] = on; save_cfg(); self.layout()
     def set_only(self): CFG['only_users'] = self.ouv.get(); save_cfg()
+    def set_llm(self):
+        CFG['llm'] = self.llv.get(); save_cfg()
+        if not DEMO: self.engine.enable_llm(CFG['llm'])
 
     # ----- focus: the window never takes it from the game, except for our input -----
     def hwnd(self): return int(self.root.wm_frame(), 16)

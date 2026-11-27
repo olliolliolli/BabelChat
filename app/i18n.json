@@ -439,5 +439,32 @@
   "pt": "Original:",
   "ru": "Оригинал:",
   "pl": "Oryginał:"
+ },
+ "m_llm": {
+  "de": "Lebendige Übersetzung (Sprachmodell)",
+  "fr": "Traduction vivante (modèle de langue)",
+  "es": "Traducción natural (modelo de lenguaje)",
+  "it": "Traduzione naturale (modello linguistico)",
+  "pt": "Tradução natural (modelo de linguagem)",
+  "ru": "Живой перевод (языковая модель)",
+  "pl": "Żywe tłumaczenie (model językowy)"
+ },
+ "dl_llm": {
+  "de": "Sprachmodell: %s %d%%",
+  "fr": "Modèle de langue : %s %d%%",
+  "es": "Modelo de lenguaje: %s %d%%",
+  "it": "Modello linguistico: %s %d%%",
+  "pt": "Modelo de linguagem: %s %d%%",
+  "ru": "Живой переводчик: %s %d%%",
+  "pl": "Model językowy: %s %d%%"
+ },
+ "llm_start": {
+  "de": "Sprachmodell: Start…",
+  "fr": "Modèle de langue : démarrage…",
+  "es": "Modelo de lenguaje: iniciando…",
+  "it": "Modello linguistico: avvio…",
+  "pt": "Modelo de linguagem: iniciando…",
+  "ru": "Живой переводчик: запуск…",
+  "pl": "Model językowy: uruchamianie…"
  }
 }

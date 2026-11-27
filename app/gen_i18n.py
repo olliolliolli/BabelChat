@@ -61,11 +61,14 @@ BASE = {
  'ctx_orig': ('Show the original', 'Показати оригінал'),
  'ctx_tr': ('Show the translation', 'Показати переклад'),
  'tip_orig': ('Original:', 'Оригінал:'),
+ 'm_llm': ('Live translation (language model)', 'Живий переклад (мовна модель)'),
+ 'dl_llm': ('Live translator: %s %d%%', 'Живий перекладач: %s %d%%'),
+ 'llm_start': ('Live translator: starting…', 'Живий перекладач: запуск…'),
  'hint': ('Type a message…', 'Напиши повідомлення…'),
  'paste': ('(Ctrl+V in game)', '(Ctrl+V у грі)'),
  'dl': ('Downloading %s→%s…', 'Завантаження %s→%s…'),
 }
-APP_KEYS = {k for k in BASE if k.startswith(('m_', 'ctx_')) or k in ('hint', 'paste', 'dl', 'tip_orig')}
+APP_KEYS = {k for k in BASE if k.startswith(('m_', 'ctx_')) or k in ('hint', 'paste', 'dl', 'tip_orig', 'dl_llm', 'llm_start')}
 
 def table():
     other = json.load(open(os.path.join(HERE, 'i18n.json'), encoding='utf-8'))
