@@ -46,8 +46,8 @@ STOP = {
  'pl': 'i w nie na się że jest do co jak kto mam szukam potrzebny sprzedam dzięki gdzie',
 }
 STOP = {k: set(v.split()) for k, v in STOP.items()}
-UK_WORDS = set("це що як але та чи щоб або вже ще бо тут там так дуже від мене тебе його вона вони ми ви ти він хто де коли нема немає треба можна буде було добре дякую привіт потрібен потрібна потрібно шукаю йде йду іде піду підемо зараз давай давайте теж також тому чого нащо навіщо зробити хочу маю є".split())
-RU_WORDS = set("это что как но или чтобы уже еще потому тут там очень от меня тебя его она они мы вы ты он кто где когда нет надо можно будет было хорошо спасибо привет нужен нужна нужно нужны ищу идет иду пойду пойдем сейчас щас давай давайте тоже также зачем почему сделать хочу есть кого".split())
+UK_WORDS = set("й з зі же_нема це що як але та чи щоб або вже ще бо тут там так дуже від мене тебе його вона вони ми ви ти він хто де коли нема немає треба можна буде було добре дякую привіт потрібен потрібна потрібно шукаю йде йду іде піду підемо зараз давай давайте теж також тому чого нащо навіщо зробити хочу маю є".split())
+RU_WORDS = set("и с со ли же это что как но или чтобы уже еще потому тут там очень от меня тебя его она они мы вы ты он кто где когда нет надо можно будет было хорошо спасибо привет нужен нужна нужно нужны ищу идет иду пойду пойдем сейчас щас давай давайте тоже также зачем почему сделать хочу есть кого".split())
 def detect(text):
     t = text.lower()
     if re.search('[а-яёіїєґ]', t):
@@ -169,11 +169,12 @@ for _p in (os.path.join(getattr(__import__('sys'), '_MEIPASS', HERE), 'gamedict.
     if os.path.exists(_p):
         GAME.update(json.load(open(_p, encoding='utf-8'))); break
 GLOSS = {k.lower(): v for k, v in GAME['glossary'].items() if isinstance(v, dict)}
+GAME_FIX = {l: sorted(d.items(), key=lambda p: -len(p[0])) for l, d in (GAME.get('fix') or {}).items()}
 # protected from the model: names and abbreviations (written with a capital: Deadmines, SW, BRD) and game
 # terms the model gets wrong; ordinary words (group, party, level) are left to the model, which inflects them
 TERMS = set('healer heal heals dps tank tanks aggro threat buff buffs debuff debuffs mob mobs loot wipe pull rez res summon '
             'summons cooldown cd aoe cc boss trash add adds kite enchanter enchanting enchant mats crit spec gear raid '
-            'dungeon instance quest quests guild mage mages warrior warriors priest priests rogue rogues hunter hunters '
+            'dungeon instance guild mage mages warrior warriors priest priests rogue rogues hunter hunters '
             'warlock warlocks druid druids shaman shamans paladin paladins'.split())
 # abbreviations (DM, IF, ST, SW) are words too ("dm me", "if", "1st"): only written in capitals they are names
 ABBR = {k for k in GAME['glossary'] if k.isupper() and len(k) <= 5}
@@ -275,7 +276,7 @@ def translate(text, dst, src=None, trace=None):
         tr['why'] = 'garbage'; return None
     out = ' '.join(x for x in (head, t, tail) if x)
     # the user's fixes in the finished text (whole words when the key is a word)
-    for k, v in USER['fix'].get(dst, []):
+    for k, v in GAME_FIX.get(dst, []) + list(USER['fix'].get(dst, [])):   # the game dictionary's, then the user's
         rx = (r'(?<!\w)' if k[:1].isalnum() else '') + re.escape(k) + (r'(?!\w)' if k[-1:].isalnum() else '')
         out = re.sub('(?i)' + rx, lambda m, v=v: v, out)
     tr['why'] = 'ok'

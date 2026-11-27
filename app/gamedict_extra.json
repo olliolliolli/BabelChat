@@ -1,0 +1,25 @@
+{
+ "_about": "Hand-made additions merged into gamedict.json by gen_gamedict.py: slang (per source language) and fixes in the finished translation (per reader language).",
+ "slang": {
+  "en": {
+   "last spot": "the last slot",
+   "spot": "slot",
+   "spots": "slots",
+   "quest run": "group for quests",
+   "quest runs": "groups for quests"
+  }
+ },
+ "fix": {
+  "uk": {
+   "біг": "проходження",
+   "бігу": "проходження",
+   "для трас": "для проходжень",
+   "Резервуар": "Танк"
+  },
+  "ru": {
+   "бег": "прохождение",
+   "бега": "прохождения",
+   "Резервуар": "Танк"
+  }
+ }
+}

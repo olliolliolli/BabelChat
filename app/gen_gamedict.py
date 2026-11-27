@@ -26,6 +26,11 @@ def main(slang_p, gloss_p):
         if not k or not isinstance(row, dict): dropped.append(('glossary', k, row)); continue
         out['glossary'][k] = {l: (str(row.get(l) or '').strip() or k) for l in READERS}
     here = os.path.dirname(os.path.abspath(__file__))
+    ex_p = os.path.join(here, 'gamedict_extra.json')   # hand-made additions win
+    if os.path.exists(ex_p):
+        ex = json.load(open(ex_p, encoding='utf-8'))
+        for lang, d in (ex.get('slang') or {}).items(): out['slang'].setdefault(lang, {}).update({k.lower(): v for k, v in d.items()})
+        out['fix'] = {lang: dict(d) for lang, d in (ex.get('fix') or {}).items()}
     json.dump(out, open(os.path.join(here, 'gamedict.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('slang:', {l: len(v) for l, v in out['slang'].items()}, '| set phrases:', len(out['set_phrases']),
           '| glossary:', len(out['glossary']), '| dropped:', len(dropped))

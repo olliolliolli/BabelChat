@@ -206,7 +206,12 @@
 "wut": "what",
 "xd": "laughing",
 "xdd": "laughing",
-"yw": "you are welcome"
+"yw": "you are welcome",
+"last spot": "the last slot",
+"spot": "slot",
+"spots": "slots",
+"quest run": "group for quests",
+"quest runs": "groups for quests"
 },
 "uk": {
 "ага": "так",
@@ -4224,6 +4229,19 @@
 "pt": "Cadeia",
 "ru": "Тюрьма",
 "pl": "The Stockade"
+}
+},
+"fix": {
+"uk": {
+"біг": "проходження",
+"бігу": "проходження",
+"для трас": "для проходжень",
+"Резервуар": "Танк"
+},
+"ru": {
+"бег": "прохождение",
+"бега": "прохождения",
+"Резервуар": "Танк"
 }
 }
 }
