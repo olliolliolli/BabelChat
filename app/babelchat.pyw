@@ -752,7 +752,9 @@ class App:
 
     def is_me(self, author): return norm_name(author) in self.me
 
-    def link_live(self): return getattr(self, 'link', None) is not None and time.time() - self.link.alive < 30
+    # once the pixel link has worked, the log is ignored for the session (the game writes it in one go
+    # at logout: those lines were already shown) - the strip is hidden while the chat is quiet
+    def link_live(self): return getattr(self, 'link', None) is not None and self.link.alive > 0
 
     def on_link(self, f):
         # a record from the addon's pixel strip, the moment it happened in the game

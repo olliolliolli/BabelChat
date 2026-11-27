@@ -7,7 +7,7 @@ turns the byte stream back into records:
 import ctypes, threading, time
 from ctypes import wintypes
 
-N, PX, HEAD = 256, 3, 8
+N, PX, PH, HEAD = 256, 3, 1, 8   # squares, their width and height in screen pixels
 CAP = (N - HEAD) // 4 * 3
 MARK = [51, 12, 51, 12]
 user32, gdi32 = ctypes.windll.user32, ctypes.windll.gdi32
@@ -66,7 +66,7 @@ class Link:
 
     def grab(self, x, y):
         """the strip's middle row from the screen -> [(r, g, b)] per square"""
-        w, h = N * PX, PX
+        w, h = N * PX, PH
         sdc = user32.GetDC(0); mdc = gdi32.CreateCompatibleDC(sdc)
         bmp = gdi32.CreateCompatibleBitmap(sdc, w, h); old = gdi32.SelectObject(mdc, bmp)
         gdi32.BitBlt(mdc, 0, 0, w, h, sdc, x, y, 0x00CC0020)
@@ -78,7 +78,7 @@ class Link:
         buf = (ctypes.c_ubyte * (w * h * 4))()
         gdi32.GetDIBits(mdc, bmp, 0, h, buf, ctypes.byref(bi), 0)
         gdi32.SelectObject(mdc, old); gdi32.DeleteObject(bmp); gdi32.DeleteDC(mdc); user32.ReleaseDC(0, sdc)
-        row = (PX // 2) * w * 4
+        row = (PH // 2) * w * 4
         return [(buf[row + (i * PX + PX // 2) * 4 + 2], buf[row + (i * PX + PX // 2) * 4 + 1], buf[row + (i * PX + PX // 2) * 4]) for i in range(N)]
 
     def run(self):

@@ -3,19 +3,20 @@
 -- files or talk to programs, and the game writes its chat log only when it closes it, so every
 -- chat message is drawn here as a thin strip of coloured squares at the top left corner of the
 -- screen; the program reads the strip several times a second and decodes it back to text.
--- Strip: N squares of PX screen pixels. Each square = one 6-bit symbol (4 levels per colour).
+-- Strip: N squares of PX x PH screen pixels (one pixel high), shown only while there is news. Each square = one 6-bit symbol (4 levels per colour).
 -- Packet: 4 marker squares, sequence number, length (2 squares), checksum, then the payload:
 -- a slice of one continuous byte stream of records, each ending with "\n":
 --   C <type> <channel number> <channel> <author> <author's language> <text>   (a chat line)
 --   U <name> <language>     (a player with BabelChat)      M <my name> <my language>
 -- Fields are separated by tabs. One packet stays on screen at least 0.1 s.
 local ADDON, ns = ...
-local N, PX, HEAD = 256, 3, 8
+local N, PX, PH, HEAD = 256, 3, 1, 8   -- squares, their width and height in screen pixels
 local CAP = math.floor((N - HEAD) / 4) * 3          -- payload bytes per packet (186)
 local MARK = {51, 12, 51, 12}                       -- magenta, green, magenta, green
 local floor = math.floor
 local pending, seq, strip, tex, last = "", 0, nil, {}, 0
-ns.LINK = {N = N, PX = PX, HEAD = HEAD, CAP = CAP, MARK = MARK}
+ns.LINK = {N = N, PX = PX, PH = PH, HEAD = HEAD, CAP = CAP, MARK = MARK}
+local SHOWN = 1.0   -- seconds the strip stays visible after the last packet; hidden the rest of the time
 
 local function setSym(i, s)
   local t = tex[i]
@@ -39,7 +40,12 @@ function ns.LinkPacket(chunk, sq)
 end
 
 local function show()
-  if #pending == 0 or GetTime() - last < 0.1 then return end
+  if #pending == 0 then
+    if strip:GetAlpha() > 0 and GetTime() - last > SHOWN then strip:SetAlpha(0) end
+    return
+  end
+  if GetTime() - last < 0.1 then return end
+  strip:SetAlpha(1)
   local chunk = pending:sub(1, CAP)
   pending = pending:sub(CAP + 1)
   seq = (seq + 1) % 64
@@ -56,14 +62,15 @@ local function build()
   local _, h = GetPhysicalScreenSize()
   strip:SetScale(768 / (h or 768))
   strip:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 0, 0)
-  strip:SetSize(N * PX, PX)
+  strip:SetSize(N * PX, PH)
   for i = 1, N do
     local t = strip:CreateTexture(nil, "OVERLAY")
-    t:SetSize(PX, PX); t:SetPoint("TOPLEFT", strip, "TOPLEFT", (i - 1) * PX, 0)
+    t:SetSize(PX, PH); t:SetPoint("TOPLEFT", strip, "TOPLEFT", (i - 1) * PX, 0)
     tex[i] = t
   end
   local p = ns.LinkPacket("", 0)
   for i = 1, N do setSym(i, p[i]) end
+  strip:SetAlpha(0)
   strip:SetScript("OnUpdate", show)
   strip:Show()
 end
