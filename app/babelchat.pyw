@@ -146,6 +146,7 @@ NO_TR = {'SYSTEM', 'WHISPER_INFORM', 'BN_WHISPER_INFORM', 'TEXT_EMOTE', 'MONSTER
          'GUILD_ACHIEVEMENT', 'LOOT', 'MONEY', 'SKILL', 'TRADESKILLS'}
 NOT_FOUND = re.compile(r"^No player named '.+' is currently playing\.$")
 SMILES = (':)', ':D', ';)', ':P', ':(', '<3', 'o/', '\\o/')
+NAME_AT = chr(1)   # marks where the author's name goes in a line head
 BAD = '#ff5a4a'   # a translation marked bad
 
 # ---------- Windows ----------
@@ -184,6 +185,7 @@ class App:
         self.art = Art(r)
         self.q = queue.Queue()
         self.engine = engine.Engine(lambda job, out: self.q.put(('tr', (job, out))), save=not DEMO)
+        self.class_col = {}  # name -> class colour (from the addon)
         self.entries = {}   # id -> message and its translation (right-click menu)
         self.game, self.collapsed, self.full_h, self.ph, self.marks = None, False, None, False, 0
         self.input_on = bool(CFG.get('input'))
@@ -760,8 +762,9 @@ class App:
         # a record from the addon's pixel strip, the moment it happened in the game
         if f[0] == 'C' and len(f) >= 7:
             typ, num, chan, author, lang, text = f[1:7]
+            ncol = f[7] if len(f) > 7 and re.fullmatch(r'[0-9a-fA-F]{6}', f[7] or '') else ''
             if typ == 'CHANNEL': chan = chan.split(' - ')[0].strip()
-            self.show((typ, chan, author.strip(), text, time.strftime('%H:%M'), num))
+            self.show((typ, chan, author.strip(), text, time.strftime('%H:%M'), num, ncol))
         elif f[0] == 'U' and len(f) >= 3:
             self.users.add(norm_name(f[1]))
         elif f[0] == 'M' and len(f) >= 3:
@@ -770,12 +773,12 @@ class App:
                 CFG['addon_lang'] = CFG['lang'] = self.lang = f[2]; save_cfg(); self.lang_changed()
 
     def show(self, p, translate_it=True):
-        typ, chan, author, text, stamp, num = p
+        typ, chan, author, text, stamp, num = p[:6]
         # the server's answer to hidden addon whispers (ours and other addons'): noise, not chat
         if typ == 'SYSTEM' and NOT_FOUND.match(text): return
         col = self.colors.get('CHANNEL' + num) if typ == 'CHANNEL' and ('CHANNEL' + num) in self.colors else \
               self.colors.get(typ, THEMES[self.theme]['text'])
-        who = '[' + author + ']' if author else ''
+        who = NAME_AT if author else ''   # the name's place: it gets its class colour
         if typ == 'CHANNEL': head = '[' + (num + '. ' if num else '') + chan + '] ' + who + ': '
         elif typ in LABEL: head = '[' + LABEL[typ] + '] ' + who + ': '
         elif typ in ('SAY', 'MONSTER_SAY'): head = who + ' says: '
@@ -793,9 +796,16 @@ class App:
         if want and CFG.get('only_users') and typ in GROUP_TYPES and norm_name(author) not in self.users: want = False
         eid = self.engine.new_id() if want else None
         et = ('e%d' % eid,) if eid else ()
+        # the name in its class colour, like in the game (the addon sends it with the line; remembered)
+        if len(p) > 6 and p[6]: self.class_col[norm_name(author)] = '#' + p[6]
+        ncol = self.class_col.get(norm_name(author))
+        pre, _, post = head.partition(NAME_AT)
+        parts = [pre, (tag,) + et]
+        if NAME_AT in head: parts += ['[' + author + ']', ((self.ctag(ncol) if ncol else tag),) + et]
+        parts += [post + text, (tag,) + et]
         marks = []
         for tab in self.targets(typ, chan):
-            mk = self.write(tab, '[' + stamp + '] ', ('stamp',) + et, head + text, (tag,) + et, mark=want, flag=translate_it)
+            mk = self.write(tab, '[' + stamp + '] ', ('stamp',) + et, *parts, mark=want, flag=translate_it)
             if mk: marks.append((tab['text'], mk))
         if want:
             self.entries[eid] = {'text': text, 'out': None, 'dst': self.lang}

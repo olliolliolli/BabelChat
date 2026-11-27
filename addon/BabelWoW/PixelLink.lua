@@ -6,7 +6,7 @@
 -- Strip: N squares of PX x PH screen pixels (one pixel high), shown only while there is news. Each square = one 6-bit symbol (4 levels per colour).
 -- Packet: 4 marker squares, sequence number, length (2 squares), checksum, then the payload:
 -- a slice of one continuous byte stream of records, each ending with "\n":
---   C <type> <channel number> <channel> <author> <author's language> <text>   (a chat line)
+--   C <type> <channel number> <channel> <author> <author's language> <text> <class colour rrggbb>
 --   U <name> <language>     (a player with BabelChat)      M <my name> <my language>
 -- Fields are separated by tabs. One packet stays on screen at least 0.1 s.
 local ADDON, ns = ...
@@ -94,7 +94,15 @@ local EVENTS = {"SAY", "YELL", "EMOTE", "TEXT_EMOTE", "WHISPER", "WHISPER_INFORM
 local f = CreateFrame("Frame")
 for _, e in ipairs(EVENTS) do pcall(f.RegisterEvent, f, "CHAT_MSG_" .. e) end
 f:RegisterEvent("PLAYER_LOGIN")
-f:SetScript("OnEvent", function(_, event, text, author, _, _, _, _, _, num, chan)
+-- the author's class colour, exactly as the game colours names (RAID_CLASS_COLORS / CUSTOM_CLASS_COLORS)
+local function classColor(guid)
+  if type(guid) ~= "string" or guid == "" or not GetPlayerInfoByGUID then return "" end
+  local ok, _, class = pcall(GetPlayerInfoByGUID, guid)
+  local c = ok and class and ((CUSTOM_CLASS_COLORS or {})[class] or (RAID_CLASS_COLORS or {})[class])
+  if not c then return "" end
+  return ("%02x%02x%02x"):format(floor(c.r * 255 + 0.5), floor(c.g * 255 + 0.5), floor(c.b * 255 + 0.5))
+end
+f:SetScript("OnEvent", function(_, event, text, author, _, _, _, _, _, num, chan, _, _, guid)
   if event == "PLAYER_LOGIN" then
     build()
     ns.LinkSend("M", (ns.DB and ns.DB.me) or UnitName("player"), ns.Lang())
@@ -103,5 +111,6 @@ f:SetScript("OnEvent", function(_, event, text, author, _, _, _, _, _, num, chan
   if issecretvalue and (issecretvalue(text) or issecretvalue(author)) then return end
   local typ = event:sub(10)
   local lang = author and ns.UserLang and ns.UserLang(author) or ""
-  ns.LinkSend("C", typ, typ == "CHANNEL" and num or "", typ == "CHANNEL" and chan or "", author or "", lang or "", text)
+  if issecretvalue and issecretvalue(guid) then guid = nil end
+  ns.LinkSend("C", typ, typ == "CHANNEL" and num or "", typ == "CHANNEL" and chan or "", author or "", lang or "", text, classColor(guid))
 end)

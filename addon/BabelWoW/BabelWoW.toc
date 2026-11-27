@@ -2,7 +2,7 @@
 ## Title: BabelWoW
 ## Notes: BabelChat in the game: chat in your own language. Shows who uses BabelChat and their language, explains common MMO phrases, works with the BabelChat program.
 ## Author: DarthRev1
-## Version: 0.3.3
+## Version: 0.3.4
 ## SavedVariables: BabelWoWDB
 ## IconTexture: Interface\AddOns\BabelWoW\icon
 

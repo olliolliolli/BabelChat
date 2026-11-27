@@ -46,12 +46,19 @@ STOP = {
  'pl': 'i w nie na się że jest do co jak kto mam szukam potrzebny sprzedam dzięki gdzie',
 }
 STOP = {k: set(v.split()) for k, v in STOP.items()}
+UK_WORDS = set("це що як але та чи щоб або вже ще бо тут там так дуже від мене тебе його вона вони ми ви ти він хто де коли нема немає треба можна буде було добре дякую привіт так".split())
+RU_WORDS = set("это что как но или чтобы уже еще потому тут там очень от меня тебя его она они мы вы ты он кто где когда нет надо можно будет было хорошо спасибо привет".split())
 def detect(text):
     t = text.lower()
     if re.search('[а-яёіїєґ]', t):
         if re.search('[іїєґ]', t): return 'uk'
         if re.search('[ыэъё]', t): return 'ru'
-        return 'ru'
+        # no letter of its own ("гноми це чади"): the common words decide
+        w = set(re.findall(r"[а-яґєії']+", t))
+        uk, ru = len(w & UK_WORDS), len(w & RU_WORDS)
+        if uk > ru: return 'uk'
+        if ru > uk: return 'ru'
+        return 'cyr'   # cannot tell Ukrainian from Russian: such text is not translated between them
     if re.search('[ąćęłńśźż]', t): return 'pl'
     if re.search('[äöüß]', t): return 'de'
     if re.search('[ãõç]', t): return 'pt'
@@ -189,6 +196,9 @@ def translate(text, dst, src=None, trace=None):
     if is_set_phrase(text): tr['why'] = 'set phrase'; return None
     src = src or detect(text); tr['src'] = src
     if src == dst: tr['why'] = 'same language'; return None
+    if src == 'cyr':
+        if dst in ('uk', 'ru'): tr['why'] = 'uk or ru, not sure'; return None
+        src = tr['src'] = 'ru'   # for other readers the Russian model is the closer guess
     words = text.split()
     i, j = 0, len(words)
     def fixed(w):
