@@ -272,6 +272,8 @@ class App:
             t = tk.Text(self.cv, bd=0, wrap='word', state='disabled', padx=8, pady=5, highlightthickness=0,
                         cursor='arrow', exportselection=False)
             t.bind('<Button-3>', lambda e, t=t: self.context(e, t))
+            # like the game: the chat follows new lines unless the reader scrolled up
+            t.bind('<MouseWheel>', lambda e, t=t: self.root.after(30, self.wheel_done, t), add='+')
             t.bind('<Motion>', lambda e, t=t: self.hover_line(e, t)); t.bind('<Leave>', self.tip_hide)
             self.tabs.append({'name': str(w.get('name') or '?'), 'types': set(w.get('types') or []),
                               'chans': {c.split(' - ')[0].lower() for c in (w.get('channels') or [])}, 'text': t, 'new': False})
@@ -473,7 +475,7 @@ class App:
 
     def select(self, i):
         if i is None: return
-        self.cur = i; self.tabs[i]['new'] = False; self.tabs[i]['snap'] = True; self.layout()
+        self.cur = i; self.tabs[i]['new'] = False; self.tabs[i]['follow'] = True; self.layout()
 
     def drag0(self, e): self._dx, self._dy, self.dragging = e.x, e.y, True
     def drag(self, e):
@@ -717,6 +719,10 @@ class App:
         for tab in self.tabs: tab['text'].tag_configure('c' + col, foreground=col)
         return 'c' + col
 
+    def wheel_done(self, t):
+        for tab in self.tabs:
+            if tab['text'] is t: tab['follow'] = t.yview()[1] >= 0.999
+
     def fit(self):
         """Like the game's chat: the lines sit on the bottom of the box, a whole number of
         them (the top line is never cut in half); a few lines leave the space above empty."""
@@ -730,13 +736,12 @@ class App:
             n = (n[0] if isinstance(n, (tuple, list)) else n) or 0
         tab['full'] = n >= rows
         h = min(rows, n) * lh + 10
-        at_end = t.yview()[1] >= 0.999
         t.place(x=1, y=bottom - h, width=w, height=h)
-        if tab.pop('snap', False) or at_end: t.see('end')   # someone reading older lines is not thrown to the end
+        if tab.get('follow', True): t.see('end'); self.root.after_idle(t.see, 'end')
 
     def write(self, tab, *chunks, mark=False, flag=True):
         """append a line to a tab; follow the end only if the reader is at the end"""
-        t = tab['text']; at_end = t.yview()[1] >= 0.999
+        t = tab['text']
         t.configure(state='normal')
         # the newline goes before a line, not after it: the last line sits right on the bottom
         if t.compare('end-1c', '!=', '1.0'): t.insert('end', '\n')
@@ -748,7 +753,7 @@ class App:
         n = int(t.index('end-1c').split('.')[0])
         if n > 1500: t.delete('1.0', '%d.0' % (n - 1000))
         t.configure(state='disabled')
-        if at_end: t.see('end')
+        if tab.get('follow', True): t.see('end')
         if tab is self.tabs[self.cur]:
             if not tab.get('full'): self.fit()
         elif flag and not tab['new']:
@@ -846,13 +851,12 @@ class App:
             try:
                 r = t.tag_ranges('x%d' % eid)
                 if not r: continue
-                at_end = t.yview()[1] >= 0.999
                 t.configure(state='normal')
                 start = t.index(r[0])
                 t.delete(r[0], r[-1])
                 t.insert(start, new, tags)
                 t.configure(state='disabled')
-                if at_end: t.see('end')
+                if tab.get('follow', True): t.see('end')
                 if tab is self.tabs[self.cur] and not tab.get('full'): self.fit()
             except tk.TclError:
                 pass
