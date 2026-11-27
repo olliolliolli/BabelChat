@@ -19,7 +19,7 @@ lmao rofl gl hf glhf ty4 tyvm grats gz gratz cya bb sry sorry pst pm whisper w l
 dd rdy ready go wipe pull res rez summ summon need greed pass loot ninja aoe cc buff debuff mt ot hp mana
 xp ilvl bis cd cds kek ez re hi hello hey yo sup o/ :) :( :d xd'''.split())
 # names and terms kept as written (protected inside a sentence)
-KEEP = set('''tank heal healer dps dd aoe cc mt ot bis ilvl xp hp lfg lfm wts wtb wtt inv pls
+KEEP = set('''tank heal healer dps dd aoe cc mt ot bis ilvl xp hp
 strat strath scholo scholomance brd lbrs ubrs dm mc ony zg bwl aq naxx sm rfc rfk rfd uld zf st mara
 deadmines wc vc sfk bfd gnomer'''.split())
 # slang -> plain English before translating (per source language)
@@ -46,8 +46,8 @@ STOP = {
  'pl': 'i w nie na się że jest do co jak kto mam szukam potrzebny sprzedam dzięki gdzie',
 }
 STOP = {k: set(v.split()) for k, v in STOP.items()}
-UK_WORDS = set("це що як але та чи щоб або вже ще бо тут там так дуже від мене тебе його вона вони ми ви ти він хто де коли нема немає треба можна буде було добре дякую привіт так".split())
-RU_WORDS = set("это что как но или чтобы уже еще потому тут там очень от меня тебя его она они мы вы ты он кто где когда нет надо можно будет было хорошо спасибо привет".split())
+UK_WORDS = set("це що як але та чи щоб або вже ще бо тут там так дуже від мене тебе його вона вони ми ви ти він хто де коли нема немає треба можна буде було добре дякую привіт потрібен потрібна потрібно шукаю йде йду іде піду підемо зараз давай давайте теж також тому чого нащо навіщо зробити хочу маю є".split())
+RU_WORDS = set("это что как но или чтобы уже еще потому тут там очень от меня тебя его она они мы вы ты он кто где когда нет надо можно будет было хорошо спасибо привет нужен нужна нужно нужны ищу идет иду пойду пойдем сейчас щас давай давайте тоже также зачем почему сделать хочу есть кого".split())
 def detect(text):
     t = text.lower()
     if re.search('[а-яёіїєґ]', t):
@@ -82,7 +82,7 @@ def set_user(u):
 def keep_rx():
     global _keep_rx
     if _keep_rx is None:
-        words = KEEP | USER['keep']
+        words = KEEP | USER['keep'] | GLOSS_PROTECT
         _keep_rx = re.compile(r'(?i)\b(' + '|'.join(sorted(map(re.escape, words), key=len, reverse=True)) + r')\b')
     return _keep_rx
 def exact_key(text): return re.sub(r'\s+', ' ', text.strip().lower())
@@ -160,7 +160,32 @@ for _p in (os.path.join(getattr(__import__('sys'), '_MEIPASS', HERE), 'names.jso
     if os.path.exists(_p):
         NAMES = set(json.load(open(_p, encoding='utf-8'))); break
 # only these stay untouched at the start / end of a message ("wts ... 5g pst")
-EDGE = set('wts wtb wtt lfg lfm lf pst pm w/ inv pls plz ty thx lf1m lf2m lf3m lf4m'.split())
+EDGE = set()   # (was: trade words kept untranslated at the edges; now the game dictionary translates them)
+# The game dictionary (gamedict.json, shipped with the program): MMO / WoW / gamer slang per language
+# -> plain English before translating, words everyone understands, and the glossary: English game
+# terms and place names -> the name a reader of each language knows (protected from the model).
+GAME = {'slang': {}, 'set_phrases': [], 'glossary': {}}
+for _p in (os.path.join(getattr(__import__('sys'), '_MEIPASS', HERE), 'gamedict.json'), os.path.join(HERE, 'gamedict.json')):
+    if os.path.exists(_p):
+        GAME.update(json.load(open(_p, encoding='utf-8'))); break
+GLOSS = {k.lower(): v for k, v in GAME['glossary'].items() if isinstance(v, dict)}
+# protected from the model: names and abbreviations (written with a capital: Deadmines, SW, BRD) and game
+# terms the model gets wrong; ordinary words (group, party, level) are left to the model, which inflects them
+TERMS = set('healer heal heals dps tank tanks aggro threat buff buffs debuff debuffs mob mobs loot wipe pull rez res summon '
+            'summons cooldown cd aoe cc boss trash add adds kite enchanter enchanting enchant mats crit spec gear raid '
+            'dungeon instance quest quests guild mage mages warrior warriors priest priests rogue rogues hunter hunters '
+            'warlock warlocks druid druids shaman shamans paladin paladins'.split())
+# abbreviations (DM, IF, ST, SW) are words too ("dm me", "if", "1st"): only written in capitals they are names
+ABBR = {k for k in GAME['glossary'] if k.isupper() and len(k) <= 5}
+GLOSS_PROTECT = {k.lower() for k in GAME['glossary'] if any(c.isupper() for c in k) and k not in ABBR} | (TERMS & set(GLOSS))
+_abbr_rx = re.compile(r'\b(' + '|'.join(sorted(map(re.escape, ABBR), key=len, reverse=True)) + r')\b') if ABBR else None
+for _k in list(GLOSS):   # 'The Deadmines' is also found as 'Deadmines'
+    if _k.startswith('the ') and _k[4:] not in GLOSS:
+        GLOSS[_k[4:]] = GLOSS[_k]
+        if _k in GLOSS_PROTECT: GLOSS_PROTECT.add(_k[4:])
+SET_PHRASES |= {w.lower() for w in GAME['set_phrases']}
+for _l, _d in GAME['slang'].items():
+    SLANG[_l] = dict({k.lower(): v for k, v in _d.items()}, **SLANG.get(_l, {}))
 
 def _protect_names(t, kept):
     """Longest game names first; a name counts only when it is written with a
@@ -211,13 +236,16 @@ def translate(text, dst, src=None, trace=None):
     t = ' '.join(words[i:j])
     kept = []
     t = _protect_names(t, kept)
-    # slang -> English words, longest first (the user's dictionary wins)
-    slang = dict(SLANG.get(src, {})); slang.update(USER['slang'].get(src, {}))
-    for k in sorted(slang, key=len, reverse=True):
-        t = re.sub(r'(?i)(?<![\w])' + re.escape(k) + r'(?![\w])', lambda m, v=slang[k]: v, t)
     def prot(m):
         kept.append(m.group(0)); return f'#{len(kept) - 1}'
+    # names, abbreviations (capitals) and game terms first: slang must not expand them ("dps", "DM")
+    if _abbr_rx: t = _abbr_rx.sub(prot, t)
     t = keep_rx().sub(prot, t)
+    # slang -> plain words, longest first (the user's dictionary wins)
+    slang = dict(SLANG.get(src, {})); slang.update(USER['slang'].get(src, {}))
+    for k in sorted(slang, key=len, reverse=True):
+        t = re.sub(r'(?i)(?<![\w#])' + re.escape(k) + r'(?![\w])', lambda m, v=slang[k]: v, t)
+    t = keep_rx().sub(prot, t)   # terms the slang brought in ("хил" -> "healer")
     tr['norm'], tr['kept'] = t, list(kept)
     if not re.sub(r'#\d+|[\W_]', '', t):   # only names / numbers left: nothing to translate
         tr['why'] = 'only names'; return None
@@ -225,8 +253,20 @@ def translate(text, dst, src=None, trace=None):
         if not have(a, b): tr['why'] = 'no model'; return None
         t = _mt(t, a, b)
         if b == 'en' and dst != 'en': tr['pivot'] = t
+    # the model may renumber the placeholders (#0 -> #1): then they are filled in the order they appear
+    found = [int(n) for n in re.findall(r'#\s*(\d+)', t)]
+    if sorted(set(found)) != list(range(len(kept))) or len(found) != len(kept):
+        it = iter(range(len(kept)))
+        t = re.sub(r'#\s*\d+', lambda m: '#%d' % next(it, 999), t)
     for k, w in enumerate(kept):
+        g = GLOSS.get(w.lower()) or GLOSS.get(w.lower().removeprefix('the '))
+        if g and w.upper() in ABBR and w != w.upper(): g = None   # 'dm', 'st' in small letters: not the place
+        if g and g.get(dst): w = g[dst]   # the reader's own name for the term / place
         t = re.sub(rf'#\s*{k}(?!\d)', lambda m, w=w: w, t)
+    t = re.sub(r'#\s*999', '', t)
+    # a model gone round in circles (long ads with odd symbols): better no translation than that
+    if len(t) > 2.5 * len(text) + 30 or re.search(r'(.{6,}?)(?:\s*\1){3,}', t) or t.count('⁇') > 3:
+        tr['why'] = 'garbage'; return None
     out = ' '.join(x for x in (head, t, tail) if x)
     # the user's fixes in the finished text (whole words when the key is a word)
     for k, v in USER['fix'].get(dst, []):

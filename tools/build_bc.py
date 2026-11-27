@@ -10,7 +10,7 @@ for libs in glob.glob(os.path.join(site, '*.libs')):
         for f in glob.glob(os.path.join(libs, '*.dll')):
             args += ['--add-binary', f + ';' + os.path.basename(libs)]
             args += ['--add-binary', f + ';.']
-for f in ('slang.json', 'names.json', 'frizqt_cyr.ttf', 'frizqt.ttf', 'NotoSans-Regular.ttf'): args += ['--add-data', f + ';.']
+for f in ('slang.json', 'names.json', 'gamedict.json', 'frizqt_cyr.ttf', 'frizqt.ttf', 'NotoSans-Regular.ttf'): args += ['--add-data', f + ';.']
 args.append('babelchat.pyw')
 print([a for a in args if a.endswith('.dll;.')])
 r = subprocess.run(args, capture_output=True, text=True)
