@@ -177,6 +177,11 @@ TERMS = set('healer heal heals dps tank tanks aggro threat buff buffs debuff deb
             'warlock warlocks druid druids shaman shamans paladin paladins'.split())
 # abbreviations (DM, IF, ST, SW) are words too ("dm me", "if", "1st"): only written in capitals they are names
 ABBR = {k for k in GAME['glossary'] if k.isupper() and len(k) <= 5}
+# Places (dungeons, raids, zones, cities) keep the English name for languages the game has no
+# official translation in (user's rule): uk, pl. Other readers get the official name; terms are translated for all.
+NO_OFFICIAL = {'uk', 'pl'}
+CAPS_TERMS = {'CC', 'AoE', 'AH', 'BoE', 'BoP', 'BG', 'XP', 'Alliance', 'Horde', 'PvP', 'PvE'}
+PLACES = {k.lower() for k in GAME['glossary'] if any(c.isupper() for c in k) and k not in CAPS_TERMS}
 GLOSS_PROTECT = {k.lower() for k in GAME['glossary'] if any(c.isupper() for c in k) and k not in ABBR} | (TERMS & set(GLOSS))
 _abbr_rx = re.compile(r'\b(' + '|'.join(sorted(map(re.escape, ABBR), key=len, reverse=True)) + r')\b') if ABBR else None
 for _k in list(GLOSS):   # 'The Deadmines' is also found as 'Deadmines'
@@ -261,7 +266,8 @@ def translate(text, dst, src=None, trace=None):
     for k, w in enumerate(kept):
         g = GLOSS.get(w.lower()) or GLOSS.get(w.lower().removeprefix('the '))
         if g and w.upper() in ABBR and w != w.upper(): g = None   # 'dm', 'st' in small letters: not the place
-        if g and g.get(dst): w = g[dst]   # the reader's own name for the term / place
+        place = w.lower() in PLACES or w.lower().removeprefix('the ') in PLACES
+        if g and g.get(dst) and not (place and dst in NO_OFFICIAL): w = g[dst]   # the reader's own name (places: official only)
         t = re.sub(rf'#\s*{k}(?!\d)', lambda m, w=w: w, t)
     t = re.sub(r'#\s*999', '', t)
     # a model gone round in circles (long ads with odd symbols): better no translation than that
