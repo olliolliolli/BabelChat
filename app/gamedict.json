@@ -217,7 +217,10 @@
 "need summ": "need a summon",
 "need summon": "need a summon",
 "lockpicking": "picking locks",
-"8%ms": "8% movement speed"
+"8%ms": "8% movement speed",
+"/w me": "write to me",
+"w/ me": "write to me",
+"for invite": "for an invite"
 },
 "uk": {
 "ага": "так",
@@ -1887,13 +1890,13 @@
 "pl": "wskrzesić"
 },
 "summon": {
-"uk": "призвати",
+"uk": "саммон",
 "de": "Beschwören",
 "fr": "invoquer",
 "es": "invocar",
 "it": "evocare",
 "pt": "invocar",
-"ru": "призвать",
+"ru": "саммон",
 "pl": "przywołać"
 },
 "portal": {
@@ -4235,6 +4238,16 @@
 "pt": "Cadeia",
 "ru": "Тюрьма",
 "pl": "The Stockade"
+},
+"summons": {
+"uk": "саммони",
+"de": "summons",
+"fr": "summons",
+"es": "summons",
+"it": "summons",
+"pt": "summons",
+"ru": "саммоны",
+"pl": "summons"
 }
 },
 "fix": {
@@ -4242,12 +4255,20 @@
 "біг": "проходження",
 "бігу": "проходження",
 "для трас": "для проходжень",
-"Резервуар": "Танк"
+"Резервуар": "Танк",
+"Хочу продати": "Продам",
+"хочу продати": "продам",
+"Хочу купити": "Куплю",
+"хочу купити": "куплю"
 },
 "ru": {
 "бег": "прохождение",
 "бега": "прохождения",
-"Резервуар": "Танк"
+"Резервуар": "Танк",
+"Хочу продать": "Продам",
+"хочу продать": "продам",
+"Хочу купить": "Куплю",
+"хочу купить": "куплю"
 },
 "de": {
 "Verkaufen wollen": "Verkaufe",

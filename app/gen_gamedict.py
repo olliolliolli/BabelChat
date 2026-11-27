@@ -31,6 +31,9 @@ def main(slang_p, gloss_p):
         ex = json.load(open(ex_p, encoding='utf-8'))
         for lang, d in (ex.get('slang') or {}).items(): out['slang'].setdefault(lang, {}).update({k.lower(): v for k, v in d.items()})
         out['fix'] = {lang: dict(d) for lang, d in (ex.get('fix') or {}).items()}
+        for k, row in (ex.get('glossary') or {}).items():   # hand-made corrections of single languages
+            if k in out['glossary']: out['glossary'][k].update(row)
+            else: out['glossary'][k] = {l: row.get(l, k) for l in READERS}
     json.dump(out, open(os.path.join(here, 'gamedict.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('slang:', {l: len(v) for l, v in out['slang'].items()}, '| set phrases:', len(out['set_phrases']),
           '| glossary:', len(out['glossary']), '| dropped:', len(dropped))

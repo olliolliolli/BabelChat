@@ -1,48 +1,443 @@
 {
-"hello": {"de": "Willkommen!", "fr": "Bienvenue !", "es": "¡Bienvenido!", "it": "Benvenuto!", "pt": "Boas-vindas!", "ru": "Добро пожаловать!", "pl": "Witaj!"},
-"pick": {"de": "Wähle deine Sprache", "fr": "Choisis ta langue", "es": "Elige tu idioma", "it": "Scegli la tua lingua", "pt": "Escolha seu idioma", "ru": "Выбери свой язык", "pl": "Wybierz swój język"},
-"pick_note": {"de": "Das ist die Sprache des Addons und die Sprache, in die der Chat übersetzt wird.", "fr": "C'est la langue de l'addon et celle dans laquelle le chat est traduit.", "es": "Es el idioma del addon y el idioma al que se traduce el chat.", "it": "È la lingua dell'addon e la lingua in cui viene tradotta la chat.", "pt": "É o idioma do addon e o idioma para o qual o chat é traduzido.", "ru": "Это язык аддона и язык, на который переводится чат.", "pl": "To język dodatku i język, na który tłumaczony jest czat."},
-"intro_title": {"de": "BabelChat: der WoW-Chat in deiner Sprache", "fr": "BabelChat : le chat WoW dans ta langue", "es": "BabelChat: el chat de WoW en tu idioma", "it": "BabelChat: la chat di WoW nella tua lingua", "pt": "BabelChat: o chat do WoW no seu idioma", "ru": "BabelChat: чат WoW на твоём языке", "pl": "BabelChat: czat WoW w twoim języku"},
-"intro_1": {"de": "Mit BabelChat liest du den Spielchat in deiner eigenen Sprache. Es besteht aus zwei Teilen, die zusammenarbeiten.", "fr": "BabelChat te permet de lire le chat du jeu dans ta propre langue. Il se compose de deux parties qui fonctionnent ensemble.", "es": "BabelChat te permite leer el chat del juego en tu propio idioma. Tiene dos partes que funcionan juntas.", "it": "BabelChat ti permette di leggere la chat del gioco nella tua lingua. È composto da due parti che lavorano insieme.", "pt": "O BabelChat permite ler o chat do jogo no seu próprio idioma. Ele tem duas partes que trabalham juntas.", "ru": "BabelChat позволяет читать чат игры на родном языке. Он состоит из двух частей, которые работают вместе.", "pl": "BabelChat pozwala czytać czat gry w twoim własnym języku. Składa się z dwóch części, które działają razem."},
-"intro_2": {"de": "Das Addon BabelWoW (dieses hier) zeigt, wer sonst noch BabelChat nutzt und in welcher Sprache, erklärt gängige MMO-Begriffe (lfg, inv, wts…) direkt im Chat und gibt deine Chat-Tabs und Farben an das Programm weiter.", "fr": "L'addon BabelWoW (celui-ci) montre qui d'autre utilise BabelChat et dans quelle langue, explique les expressions MMO courantes (lfg, inv, wts…) directement dans le chat et transmet tes onglets et couleurs de chat au programme.", "es": "El addon BabelWoW (este) muestra quién más usa BabelChat y en qué idioma, explica frases comunes de MMO (lfg, inv, wts…) directamente en el chat y pasa tus pestañas y colores del chat al programa.", "it": "L'addon BabelWoW (questo) mostra chi altro usa BabelChat e in quale lingua, spiega le espressioni MMO più comuni (lfg, inv, wts…) direttamente nella chat e passa al programma le tue schede e i colori della chat.", "pt": "O addon BabelWoW (este) mostra quem mais usa o BabelChat e em qual idioma, explica expressões comuns de MMO (lfg, inv, wts…) direto no chat e passa suas abas e cores do chat para o programa.", "ru": "Аддон BabelWoW (этот) показывает, кто ещё пользуется BabelChat и на каком языке, объясняет распространённые MMO-фразы (lfg, inv, wts…) прямо в чате и передаёт программе твои вкладки и цвета чата.", "pl": "Dodatek BabelWoW (ten) pokazuje, kto jeszcze używa BabelChat i w jakim języku, wyjaśnia popularne zwroty MMO (lfg, inv, wts…) prosto na czacie i przekazuje programowi twoje karty i kolory czatu."},
-"intro_3": {"de": "Das Programm BabelChat für deinen PC ist ein Fenster über dem Spielchat im gleichen Look. Es übersetzt jede Nachricht offline auf deinem Computer: ohne Internetdienste und ohne Schlüssel. Du schreibst weiter wie gewohnt im Spiel.", "fr": "Le programme BabelChat pour ton PC est une fenêtre au-dessus du chat du jeu, avec le même aspect. Il traduit chaque message hors ligne, sur ton ordinateur : sans services en ligne ni clés. Tu continues à écrire dans le jeu comme d'habitude.", "es": "El programa BabelChat para tu PC es una ventana sobre el chat del juego con el mismo aspecto. Traduce cada mensaje sin conexión, en tu ordenador: sin servicios de internet ni claves. Sigues escribiendo en el juego como siempre.", "it": "Il programma BabelChat per il tuo PC è una finestra sopra la chat del gioco con lo stesso aspetto. Traduce ogni messaggio offline, sul tuo computer: senza servizi internet e senza chiavi. Continui a scrivere nel gioco come al solito.", "pt": "O programa BabelChat para o seu PC é uma janela sobre o chat do jogo, com o mesmo visual. Ele traduz cada mensagem offline, no seu computador: sem serviços de internet e sem chaves. Você continua digitando no jogo como sempre.", "ru": "Программа BabelChat для ПК — это окно поверх чата игры, выглядящее так же. Она переводит каждое сообщение офлайн, прямо на твоём компьютере: без интернет-сервисов и ключей. Писать ты продолжаешь в игре, как обычно.", "pl": "Program BabelChat na PC to okno nad czatem gry, wyglądające tak samo. Tłumaczy każdą wiadomość offline, na twoim komputerze: bez usług internetowych i kluczy. Piszesz w grze jak zwykle."},
-"intro_4": {"de": "Deine Sprache: %s. Du kannst sie jederzeit ändern: Minimap-Button oder /babel.", "fr": "Ta langue : %s. Tu peux la changer à tout moment : bouton de la minicarte ou /babel.", "es": "Tu idioma: %s. Puedes cambiarlo en cualquier momento: botón del minimapa o /babel.", "it": "La tua lingua: %s. Puoi cambiarla in qualsiasi momento: pulsante della minimappa o /babel.", "pt": "Seu idioma: %s. Você pode mudar a qualquer momento: botão do minimapa ou /babel.", "ru": "Твой язык: %s. Изменить его можно в любой момент: кнопка у миникарты или /babel.", "pl": "Twój język: %s. Możesz go zmienić w dowolnej chwili: przycisk przy minimapie lub /babel."},
-"start": {"de": "Los", "fr": "Commencer", "es": "Empezar", "it": "Inizia", "pt": "Começar", "ru": "Начать", "pl": "Start"},
-"back": {"de": "Zurück", "fr": "Retour", "es": "Atrás", "it": "Indietro", "pt": "Voltar", "ru": "Назад", "pl": "Wstecz"},
-"set_title": {"de": "BabelChat-Einstellungen", "fr": "Réglages de BabelChat", "es": "Ajustes de BabelChat", "it": "Impostazioni di BabelChat", "pt": "Configurações do BabelChat", "ru": "Настройки BabelChat", "pl": "Ustawienia BabelChat"},
-"set_lang": {"de": "Sprache (Addon und Übersetzung):", "fr": "Langue (addon et traduction) :", "es": "Idioma (addon y traducción):", "it": "Lingua (addon e traduzione):", "pt": "Idioma (addon e tradução):", "ru": "Язык (аддона и перевода):", "pl": "Język (dodatku i tłumaczenia):"},
-"set_on": {"de": "Aktiviert", "fr": "Activé", "es": "Activado", "it": "Attivato", "pt": "Ativado", "ru": "Включено", "pl": "Włączono"},
-"set_hide": {"de": "Spielchat ausblenden (das BabelChat-Fenster ersetzt ihn)", "fr": "Masquer le chat du jeu (la fenêtre BabelChat le remplace)", "es": "Ocultar el chat del juego (lo sustituye la ventana de BabelChat)", "it": "Nascondi la chat del gioco (la sostituisce la finestra di BabelChat)", "pt": "Ocultar o chat do jogo (a janela do BabelChat o substitui)", "ru": "Скрыть чат игры (его заменяет окно BabelChat)", "pl": "Ukryj czat gry (zastępuje go okno BabelChat)"},
-"set_only": {"de": "Flüstern, Gruppe und Schlachtzug: nur Spieler mit BabelChat übersetzen", "fr": "Chuchotements, groupe et raid : traduire uniquement les joueurs avec BabelChat", "es": "Susurros, grupo y banda: traducir solo a jugadores con BabelChat", "it": "Sussurri, gruppo e incursione: traduci solo i giocatori con BabelChat", "pt": "Sussurros, grupo e raide: traduzir só jogadores com BabelChat", "ru": "Шёпот, группа и рейд: переводить только игроков с BabelChat", "pl": "Szepty, drużyna i rajd: tłumacz tylko graczy z BabelChat"},
-"set_only_tip": {"de": "Nachrichten von Spielern ohne das Addon bleiben unverändert. BabelChat erkennt neue Spieler mit dem Addon nach /reload.", "fr": "Les messages des joueurs sans l'addon restent tels quels. BabelChat voit les nouveaux joueurs avec l'addon après /reload.", "es": "Los mensajes de jugadores sin el addon se quedan como están. BabelChat ve a los nuevos jugadores con el addon tras /reload.", "it": "I messaggi dei giocatori senza l'addon restano invariati. BabelChat vede i nuovi giocatori con l'addon dopo /reload.", "pt": "As mensagens de jogadores sem o addon ficam como estão. O BabelChat vê novos jogadores com o addon após /reload.", "ru": "Сообщения игроков без аддона остаются как есть. Новых игроков с аддоном BabelChat видит после /reload.", "pl": "Wiadomości graczy bez dodatku zostają bez zmian. BabelChat widzi nowych graczy z dodatkiem po /reload."},
-"set_welcome": {"de": "Willkommensbildschirm anzeigen", "fr": "Afficher l'écran d'accueil", "es": "Mostrar la pantalla de bienvenida", "it": "Mostra la schermata di benvenuto", "pt": "Mostrar a tela de boas-vindas", "ru": "Показать приветствие", "pl": "Pokaż ekran powitalny"},
-"tip_left": {"de": "Linksklick: Einstellungen", "fr": "Clic gauche : réglages", "es": "Clic izquierdo: ajustes", "it": "Clic sinistro: impostazioni", "pt": "Clique esquerdo: configurações", "ru": "Левый клик: настройки", "pl": "Lewy klik: ustawienia"},
-"tip_right": {"de": "Rechtsklick: an / aus", "fr": "Clic droit : activer / désactiver", "es": "Clic derecho: activar / desactivar", "it": "Clic destro: attiva / disattiva", "pt": "Clique direito: ativar / desativar", "ru": "Правый клик: включить / выключить", "pl": "Prawy klik: włącz / wyłącz"},
-"tip_drag": {"de": "Ziehen: Button verschieben", "fr": "Glisser : déplacer le bouton", "es": "Arrastrar: mover el botón", "it": "Trascina: sposta il pulsante", "pt": "Arrastar: mover o botão", "ru": "Перетащи, чтобы сдвинуть кнопку", "pl": "Przeciągnij, aby przesunąć przycisk"},
-"on": {"de": "an", "fr": "activé", "es": "activado", "it": "attivato", "pt": "ativado", "ru": "включено", "pl": "włączone"},
-"off": {"de": "aus", "fr": "désactivé", "es": "desactivado", "it": "disattivato", "pt": "desativado", "ru": "выключено", "pl": "wyłączone"},
-"msg_lang": {"de": "Sprache: %s", "fr": "langue : %s", "es": "idioma: %s", "it": "lingua: %s", "pt": "idioma: %s", "ru": "язык: %s", "pl": "język: %s"},
-"msg_users": {"de": "getroffene Spieler mit BabelChat: %d", "fr": "joueurs avec BabelChat rencontrés : %d", "es": "jugadores con BabelChat encontrados: %d", "it": "giocatori con BabelChat incontrati: %d", "pt": "jogadores com BabelChat encontrados: %d", "ru": "встречено игроков с BabelChat: %d", "pl": "napotkani gracze z BabelChat: %d"},
-"help_1": {"de": "/babel - Einstellungen", "fr": "/babel - réglages", "es": "/babel - ajustes", "it": "/babel - impostazioni", "pt": "/babel - configurações", "ru": "/babel - настройки", "pl": "/babel - ustawienia"},
-"help_2": {"de": "/babel lang <Code> - Sprache (en uk de fr es it pt ru pl)", "fr": "/babel lang <code> - langue (en uk de fr es it pt ru pl)", "es": "/babel lang <código> - idioma (en uk de fr es it pt ru pl)", "it": "/babel lang <codice> - lingua (en uk de fr es it pt ru pl)", "pt": "/babel lang <código> - idioma (en uk de fr es it pt ru pl)", "ru": "/babel lang <код> - язык (en uk de fr es it pt ru pl)", "pl": "/babel lang <kod> - język (en uk de fr es it pt ru pl)"},
-"help_3": {"de": "/babel users - Spieler mit BabelChat, die du getroffen hast", "fr": "/babel users - joueurs avec BabelChat que tu as rencontrés", "es": "/babel users - jugadores con BabelChat que has encontrado", "it": "/babel users - giocatori con BabelChat che hai incontrato", "pt": "/babel users - jogadores com BabelChat que você encontrou", "ru": "/babel users - игроки с BabelChat, которых ты встретил", "pl": "/babel users - gracze z BabelChat, których spotkałeś"},
-"help_5": {"de": "/babel welcome - der Willkommensbildschirm", "fr": "/babel welcome - l'écran d'accueil", "es": "/babel welcome - la pantalla de bienvenida", "it": "/babel welcome - la schermata di benvenuto", "pt": "/babel welcome - a tela de boas-vindas", "ru": "/babel welcome - приветствие", "pl": "/babel welcome - ekran powitalny"},
-"m_translate": {"de": "Chat übersetzen in", "fr": "Traduire le chat en", "es": "Traducir el chat a", "it": "Traduci la chat in", "pt": "Traduzir o chat para", "ru": "Переводить чат на", "pl": "Tłumacz czat na"},
-"m_theme": {"de": "Design", "fr": "Thème", "es": "Tema", "it": "Tema", "pt": "Tema", "ru": "Тема", "pl": "Motyw"},
-"m_font": {"de": "Schriftgröße", "fr": "Taille de police", "es": "Tamaño de fuente", "it": "Dimensione carattere", "pt": "Tamanho da fonte", "ru": "Размер шрифта", "pl": "Rozmiar czcionki"},
-"m_stamps": {"de": "Zeitstempel", "fr": "Horodatage", "es": "Marcas de tiempo", "it": "Orario messaggi", "pt": "Horário das mensagens", "ru": "Время сообщений", "pl": "Znaczniki czasu"},
-"m_input": {"de": "Eingabeleiste (meine Nachrichten übersetzen)", "fr": "Barre de saisie (traduire mes messages)", "es": "Barra de entrada (traducir mis mensajes)", "it": "Barra di input (traduci i miei messaggi)", "pt": "Barra de entrada (traduzir minhas mensagens)", "ru": "Строка ввода (перевод моих сообщений)", "pl": "Pasek wpisywania (tłumaczenie moich wiadomości)"},
-"m_only": {"de": "Flüstern, Gruppe, Schlachtzug: nur Spieler mit BabelChat", "fr": "Chuchotements, groupe, raid : uniquement joueurs avec BabelChat", "es": "Susurros, grupo, banda: solo jugadores con BabelChat", "it": "Sussurri, gruppo, incursione: solo giocatori con BabelChat", "pt": "Sussurros, grupo, raide: só jogadores com BabelChat", "ru": "Шёпот, группа, рейд: только игроки с BabelChat", "pl": "Szepty, drużyna, rajd: tylko gracze z BabelChat"},
-"m_reload": {"de": "Tabs aus dem Spiel neu laden", "fr": "Recharger les onglets du jeu", "es": "Recargar pestañas del juego", "it": "Ricarica le schede dal gioco", "pt": "Recarregar abas do jogo", "ru": "Обновить вкладки из игры", "pl": "Odśwież karty z gry"},
-"m_folder": {"de": "BabelChat-Ordner öffnen (Log, Wörterbuch)", "fr": "Ouvrir le dossier BabelChat (journal, dictionnaire)", "es": "Abrir la carpeta de BabelChat (registro, diccionario)", "it": "Apri la cartella BabelChat (registro, dizionario)", "pt": "Abrir a pasta do BabelChat (registro, dicionário)", "ru": "Открыть папку BabelChat (журнал, словарь)", "pl": "Otwórz folder BabelChat (dziennik, słownik)"},
-"m_close": {"de": "BabelChat schließen", "fr": "Fermer BabelChat", "es": "Cerrar BabelChat", "it": "Chiudi BabelChat", "pt": "Fechar o BabelChat", "ru": "Закрыть BabelChat", "pl": "Zamknij BabelChat"},
-"m_plus1": {"de": "Die Tabs folgen deinem Chat im Spiel:", "fr": "Les onglets suivent ton chat du jeu :", "es": "Las pestañas siguen tu chat del juego:", "it": "Le schede seguono la tua chat nel gioco:", "pt": "As abas seguem seu chat no jogo:", "ru": "Вкладки повторяют твой чат в игре:", "pl": "Karty odpowiadają twojemu czatowi w grze:"},
-"m_plus2": {"de": "Füge dort einen hinzu, /reload, dann:", "fr": "ajoutes-en un là-bas, /reload, puis :", "es": "añade una allí, /reload y luego:", "it": "aggiungine una lì, /reload, poi:", "pt": "adicione uma lá, /reload e depois:", "ru": "добавь вкладку там, сделай /reload, затем:", "pl": "dodaj tam kartę, /reload, potem:"},
-"m_mymsg": {"de": "Meine Nachrichten übersetzen in:", "fr": "Traduire mes messages en :", "es": "Traducir mis mensajes a:", "it": "Traduci i miei messaggi in:", "pt": "Traduzir minhas mensagens para:", "ru": "Переводить мои сообщения на:", "pl": "Tłumacz moje wiadomości na:"},
-"ctx_bad": {"de": "Schlechte Übersetzung (zur Prüfung speichern)", "fr": "Mauvaise traduction (enregistrer pour examen)", "es": "Mala traducción (guardar para revisar)", "it": "Traduzione errata (salva per revisione)", "pt": "Tradução ruim (salvar para revisão)", "ru": "Плохой перевод (сохранить для разбора)", "pl": "Zły przekład (zapisz do sprawdzenia)"},
-"ctx_copy": {"de": "Nachricht kopieren", "fr": "Copier le message", "es": "Copiar el mensaje", "it": "Copia il messaggio", "pt": "Copiar a mensagem", "ru": "Копировать сообщение", "pl": "Kopiuj wiadomość"},
-"ctx_copy_tr": {"de": "Übersetzung kopieren", "fr": "Copier la traduction", "es": "Copiar la traducción", "it": "Copia la traduzione", "pt": "Copiar a tradução", "ru": "Копировать перевод", "pl": "Kopiuj tłumaczenie"},
-"hint": {"de": "Nachricht eingeben…", "fr": "Écris un message…", "es": "Escribe un mensaje…", "it": "Scrivi un messaggio…", "pt": "Digite uma mensagem…", "ru": "Напиши сообщение…", "pl": "Napisz wiadomość…"},
-"paste": {"de": "(Ctrl+V im Spiel)", "fr": "(Ctrl+V dans le jeu)", "es": "(Ctrl+V en el juego)", "it": "(Ctrl+V nel gioco)", "pt": "(Ctrl+V no jogo)", "ru": "(Ctrl+V в игре)", "pl": "(Ctrl+V w grze)"},
-"dl": {"de": "Lade %s→%s herunter…", "fr": "Téléchargement %s→%s…", "es": "Descargando %s→%s…", "it": "Download %s→%s…", "pt": "Baixando %s→%s…", "ru": "Загрузка %s→%s…", "pl": "Pobieranie %s→%s…"}
+ "hello": {
+  "de": "Willkommen!",
+  "fr": "Bienvenue !",
+  "es": "¡Bienvenido!",
+  "it": "Benvenuto!",
+  "pt": "Boas-vindas!",
+  "ru": "Добро пожаловать!",
+  "pl": "Witaj!"
+ },
+ "pick": {
+  "de": "Wähle deine Sprache",
+  "fr": "Choisis ta langue",
+  "es": "Elige tu idioma",
+  "it": "Scegli la tua lingua",
+  "pt": "Escolha seu idioma",
+  "ru": "Выбери свой язык",
+  "pl": "Wybierz swój język"
+ },
+ "pick_note": {
+  "de": "Das ist die Sprache des Addons und die Sprache, in die der Chat übersetzt wird.",
+  "fr": "C'est la langue de l'addon et celle dans laquelle le chat est traduit.",
+  "es": "Es el idioma del addon y el idioma al que se traduce el chat.",
+  "it": "È la lingua dell'addon e la lingua in cui viene tradotta la chat.",
+  "pt": "É o idioma do addon e o idioma para o qual o chat é traduzido.",
+  "ru": "Это язык аддона и язык, на который переводится чат.",
+  "pl": "To język dodatku i język, na który tłumaczony jest czat."
+ },
+ "intro_title": {
+  "de": "BabelChat: der WoW-Chat in deiner Sprache",
+  "fr": "BabelChat : le chat WoW dans ta langue",
+  "es": "BabelChat: el chat de WoW en tu idioma",
+  "it": "BabelChat: la chat di WoW nella tua lingua",
+  "pt": "BabelChat: o chat do WoW no seu idioma",
+  "ru": "BabelChat: чат WoW на твоём языке",
+  "pl": "BabelChat: czat WoW w twoim języku"
+ },
+ "intro_1": {
+  "de": "Mit BabelChat liest du den Spielchat in deiner eigenen Sprache. Es besteht aus zwei Teilen, die zusammenarbeiten.",
+  "fr": "BabelChat te permet de lire le chat du jeu dans ta propre langue. Il se compose de deux parties qui fonctionnent ensemble.",
+  "es": "BabelChat te permite leer el chat del juego en tu propio idioma. Tiene dos partes que funcionan juntas.",
+  "it": "BabelChat ti permette di leggere la chat del gioco nella tua lingua. È composto da due parti che lavorano insieme.",
+  "pt": "O BabelChat permite ler o chat do jogo no seu próprio idioma. Ele tem duas partes que trabalham juntas.",
+  "ru": "BabelChat позволяет читать чат игры на родном языке. Он состоит из двух частей, которые работают вместе.",
+  "pl": "BabelChat pozwala czytać czat gry w twoim własnym języku. Składa się z dwóch części, które działają razem."
+ },
+ "intro_2": {
+  "de": "Das Addon BabelWoW (dieses hier) zeigt, wer sonst noch BabelChat nutzt und in welcher Sprache, erklärt gängige MMO-Begriffe (lfg, inv, wts…) direkt im Chat und gibt deine Chat-Tabs und Farben an das Programm weiter.",
+  "fr": "L'addon BabelWoW (celui-ci) montre qui d'autre utilise BabelChat et dans quelle langue, explique les expressions MMO courantes (lfg, inv, wts…) directement dans le chat et transmet tes onglets et couleurs de chat au programme.",
+  "es": "El addon BabelWoW (este) muestra quién más usa BabelChat y en qué idioma, explica frases comunes de MMO (lfg, inv, wts…) directamente en el chat y pasa tus pestañas y colores del chat al programa.",
+  "it": "L'addon BabelWoW (questo) mostra chi altro usa BabelChat e in quale lingua, spiega le espressioni MMO più comuni (lfg, inv, wts…) direttamente nella chat e passa al programma le tue schede e i colori della chat.",
+  "pt": "O addon BabelWoW (este) mostra quem mais usa o BabelChat e em qual idioma, explica expressões comuns de MMO (lfg, inv, wts…) direto no chat e passa suas abas e cores do chat para o programa.",
+  "ru": "Аддон BabelWoW (этот) показывает, кто ещё пользуется BabelChat и на каком языке, объясняет распространённые MMO-фразы (lfg, inv, wts…) прямо в чате и передаёт программе твои вкладки и цвета чата.",
+  "pl": "Dodatek BabelWoW (ten) pokazuje, kto jeszcze używa BabelChat i w jakim języku, wyjaśnia popularne zwroty MMO (lfg, inv, wts…) prosto na czacie i przekazuje programowi twoje karty i kolory czatu."
+ },
+ "intro_3": {
+  "de": "Das Programm BabelChat für deinen PC ist ein Fenster über dem Spielchat im gleichen Look. Es übersetzt jede Nachricht offline auf deinem Computer: ohne Internetdienste und ohne Schlüssel. Du schreibst weiter wie gewohnt im Spiel.",
+  "fr": "Le programme BabelChat pour ton PC est une fenêtre au-dessus du chat du jeu, avec le même aspect. Il traduit chaque message hors ligne, sur ton ordinateur : sans services en ligne ni clés. Tu continues à écrire dans le jeu comme d'habitude.",
+  "es": "El programa BabelChat para tu PC es una ventana sobre el chat del juego con el mismo aspecto. Traduce cada mensaje sin conexión, en tu ordenador: sin servicios de internet ni claves. Sigues escribiendo en el juego como siempre.",
+  "it": "Il programma BabelChat per il tuo PC è una finestra sopra la chat del gioco con lo stesso aspetto. Traduce ogni messaggio offline, sul tuo computer: senza servizi internet e senza chiavi. Continui a scrivere nel gioco come al solito.",
+  "pt": "O programa BabelChat para o seu PC é uma janela sobre o chat do jogo, com o mesmo visual. Ele traduz cada mensagem offline, no seu computador: sem serviços de internet e sem chaves. Você continua digitando no jogo como sempre.",
+  "ru": "Программа BabelChat для ПК — это окно поверх чата игры, выглядящее так же. Она переводит каждое сообщение офлайн, прямо на твоём компьютере: без интернет-сервисов и ключей. Писать ты продолжаешь в игре, как обычно.",
+  "pl": "Program BabelChat na PC to okno nad czatem gry, wyglądające tak samo. Tłumaczy każdą wiadomość offline, na twoim komputerze: bez usług internetowych i kluczy. Piszesz w grze jak zwykle."
+ },
+ "intro_4": {
+  "de": "Deine Sprache: %s. Du kannst sie jederzeit ändern: Minimap-Button oder /babel.",
+  "fr": "Ta langue : %s. Tu peux la changer à tout moment : bouton de la minicarte ou /babel.",
+  "es": "Tu idioma: %s. Puedes cambiarlo en cualquier momento: botón del minimapa o /babel.",
+  "it": "La tua lingua: %s. Puoi cambiarla in qualsiasi momento: pulsante della minimappa o /babel.",
+  "pt": "Seu idioma: %s. Você pode mudar a qualquer momento: botão do minimapa ou /babel.",
+  "ru": "Твой язык: %s. Изменить его можно в любой момент: кнопка у миникарты или /babel.",
+  "pl": "Twój język: %s. Możesz go zmienić w dowolnej chwili: przycisk przy minimapie lub /babel."
+ },
+ "start": {
+  "de": "Los",
+  "fr": "Commencer",
+  "es": "Empezar",
+  "it": "Inizia",
+  "pt": "Começar",
+  "ru": "Начать",
+  "pl": "Start"
+ },
+ "back": {
+  "de": "Zurück",
+  "fr": "Retour",
+  "es": "Atrás",
+  "it": "Indietro",
+  "pt": "Voltar",
+  "ru": "Назад",
+  "pl": "Wstecz"
+ },
+ "set_title": {
+  "de": "BabelChat-Einstellungen",
+  "fr": "Réglages de BabelChat",
+  "es": "Ajustes de BabelChat",
+  "it": "Impostazioni di BabelChat",
+  "pt": "Configurações do BabelChat",
+  "ru": "Настройки BabelChat",
+  "pl": "Ustawienia BabelChat"
+ },
+ "set_lang": {
+  "de": "Sprache (Addon und Übersetzung):",
+  "fr": "Langue (addon et traduction) :",
+  "es": "Idioma (addon y traducción):",
+  "it": "Lingua (addon e traduzione):",
+  "pt": "Idioma (addon e tradução):",
+  "ru": "Язык (аддона и перевода):",
+  "pl": "Język (dodatku i tłumaczenia):"
+ },
+ "set_on": {
+  "de": "Aktiviert",
+  "fr": "Activé",
+  "es": "Activado",
+  "it": "Attivato",
+  "pt": "Ativado",
+  "ru": "Включено",
+  "pl": "Włączono"
+ },
+ "set_hide": {
+  "de": "Spielchat ausblenden (das BabelChat-Fenster ersetzt ihn)",
+  "fr": "Masquer le chat du jeu (la fenêtre BabelChat le remplace)",
+  "es": "Ocultar el chat del juego (lo sustituye la ventana de BabelChat)",
+  "it": "Nascondi la chat del gioco (la sostituisce la finestra di BabelChat)",
+  "pt": "Ocultar o chat do jogo (a janela do BabelChat o substitui)",
+  "ru": "Скрыть чат игры (его заменяет окно BabelChat)",
+  "pl": "Ukryj czat gry (zastępuje go okno BabelChat)"
+ },
+ "set_only": {
+  "de": "Flüstern, Gruppe und Schlachtzug: nur Spieler mit BabelChat übersetzen",
+  "fr": "Chuchotements, groupe et raid : traduire uniquement les joueurs avec BabelChat",
+  "es": "Susurros, grupo y banda: traducir solo a jugadores con BabelChat",
+  "it": "Sussurri, gruppo e incursione: traduci solo i giocatori con BabelChat",
+  "pt": "Sussurros, grupo e raide: traduzir só jogadores com BabelChat",
+  "ru": "Шёпот, группа и рейд: переводить только игроков с BabelChat",
+  "pl": "Szepty, drużyna i rajd: tłumacz tylko graczy z BabelChat"
+ },
+ "set_only_tip": {
+  "de": "Nachrichten von Spielern ohne das Addon bleiben unverändert. BabelChat erkennt neue Spieler mit dem Addon nach /reload.",
+  "fr": "Les messages des joueurs sans l'addon restent tels quels. BabelChat voit les nouveaux joueurs avec l'addon après /reload.",
+  "es": "Los mensajes de jugadores sin el addon se quedan como están. BabelChat ve a los nuevos jugadores con el addon tras /reload.",
+  "it": "I messaggi dei giocatori senza l'addon restano invariati. BabelChat vede i nuovi giocatori con l'addon dopo /reload.",
+  "pt": "As mensagens de jogadores sem o addon ficam como estão. O BabelChat vê novos jogadores com o addon após /reload.",
+  "ru": "Сообщения игроков без аддона остаются как есть. Новых игроков с аддоном BabelChat видит после /reload.",
+  "pl": "Wiadomości graczy bez dodatku zostają bez zmian. BabelChat widzi nowych graczy z dodatkiem po /reload."
+ },
+ "set_welcome": {
+  "de": "Willkommensbildschirm anzeigen",
+  "fr": "Afficher l'écran d'accueil",
+  "es": "Mostrar la pantalla de bienvenida",
+  "it": "Mostra la schermata di benvenuto",
+  "pt": "Mostrar a tela de boas-vindas",
+  "ru": "Показать приветствие",
+  "pl": "Pokaż ekran powitalny"
+ },
+ "tip_left": {
+  "de": "Linksklick: Einstellungen",
+  "fr": "Clic gauche : réglages",
+  "es": "Clic izquierdo: ajustes",
+  "it": "Clic sinistro: impostazioni",
+  "pt": "Clique esquerdo: configurações",
+  "ru": "Левый клик: настройки",
+  "pl": "Lewy klik: ustawienia"
+ },
+ "tip_right": {
+  "de": "Rechtsklick: an / aus",
+  "fr": "Clic droit : activer / désactiver",
+  "es": "Clic derecho: activar / desactivar",
+  "it": "Clic destro: attiva / disattiva",
+  "pt": "Clique direito: ativar / desativar",
+  "ru": "Правый клик: включить / выключить",
+  "pl": "Prawy klik: włącz / wyłącz"
+ },
+ "tip_drag": {
+  "de": "Ziehen: Button verschieben",
+  "fr": "Glisser : déplacer le bouton",
+  "es": "Arrastrar: mover el botón",
+  "it": "Trascina: sposta il pulsante",
+  "pt": "Arrastar: mover o botão",
+  "ru": "Перетащи, чтобы сдвинуть кнопку",
+  "pl": "Przeciągnij, aby przesunąć przycisk"
+ },
+ "on": {
+  "de": "an",
+  "fr": "activé",
+  "es": "activado",
+  "it": "attivato",
+  "pt": "ativado",
+  "ru": "включено",
+  "pl": "włączone"
+ },
+ "off": {
+  "de": "aus",
+  "fr": "désactivé",
+  "es": "desactivado",
+  "it": "disattivato",
+  "pt": "desativado",
+  "ru": "выключено",
+  "pl": "wyłączone"
+ },
+ "msg_lang": {
+  "de": "Sprache: %s",
+  "fr": "langue : %s",
+  "es": "idioma: %s",
+  "it": "lingua: %s",
+  "pt": "idioma: %s",
+  "ru": "язык: %s",
+  "pl": "język: %s"
+ },
+ "msg_users": {
+  "de": "getroffene Spieler mit BabelChat: %d",
+  "fr": "joueurs avec BabelChat rencontrés : %d",
+  "es": "jugadores con BabelChat encontrados: %d",
+  "it": "giocatori con BabelChat incontrati: %d",
+  "pt": "jogadores com BabelChat encontrados: %d",
+  "ru": "встречено игроков с BabelChat: %d",
+  "pl": "napotkani gracze z BabelChat: %d"
+ },
+ "help_1": {
+  "de": "/babel - Einstellungen",
+  "fr": "/babel - réglages",
+  "es": "/babel - ajustes",
+  "it": "/babel - impostazioni",
+  "pt": "/babel - configurações",
+  "ru": "/babel - настройки",
+  "pl": "/babel - ustawienia"
+ },
+ "help_2": {
+  "de": "/babel lang <Code> - Sprache (en uk de fr es it pt ru pl)",
+  "fr": "/babel lang <code> - langue (en uk de fr es it pt ru pl)",
+  "es": "/babel lang <código> - idioma (en uk de fr es it pt ru pl)",
+  "it": "/babel lang <codice> - lingua (en uk de fr es it pt ru pl)",
+  "pt": "/babel lang <código> - idioma (en uk de fr es it pt ru pl)",
+  "ru": "/babel lang <код> - язык (en uk de fr es it pt ru pl)",
+  "pl": "/babel lang <kod> - język (en uk de fr es it pt ru pl)"
+ },
+ "help_3": {
+  "de": "/babel users - Spieler mit BabelChat, die du getroffen hast",
+  "fr": "/babel users - joueurs avec BabelChat que tu as rencontrés",
+  "es": "/babel users - jugadores con BabelChat que has encontrado",
+  "it": "/babel users - giocatori con BabelChat che hai incontrato",
+  "pt": "/babel users - jogadores com BabelChat que você encontrou",
+  "ru": "/babel users - игроки с BabelChat, которых ты встретил",
+  "pl": "/babel users - gracze z BabelChat, których spotkałeś"
+ },
+ "help_5": {
+  "de": "/babel welcome - der Willkommensbildschirm",
+  "fr": "/babel welcome - l'écran d'accueil",
+  "es": "/babel welcome - la pantalla de bienvenida",
+  "it": "/babel welcome - la schermata di benvenuto",
+  "pt": "/babel welcome - a tela de boas-vindas",
+  "ru": "/babel welcome - приветствие",
+  "pl": "/babel welcome - ekran powitalny"
+ },
+ "m_translate": {
+  "de": "Chat übersetzen in",
+  "fr": "Traduire le chat en",
+  "es": "Traducir el chat a",
+  "it": "Traduci la chat in",
+  "pt": "Traduzir o chat para",
+  "ru": "Переводить чат на",
+  "pl": "Tłumacz czat na"
+ },
+ "m_theme": {
+  "de": "Design",
+  "fr": "Thème",
+  "es": "Tema",
+  "it": "Tema",
+  "pt": "Tema",
+  "ru": "Тема",
+  "pl": "Motyw"
+ },
+ "m_font": {
+  "de": "Schriftgröße",
+  "fr": "Taille de police",
+  "es": "Tamaño de fuente",
+  "it": "Dimensione carattere",
+  "pt": "Tamanho da fonte",
+  "ru": "Размер шрифта",
+  "pl": "Rozmiar czcionki"
+ },
+ "m_stamps": {
+  "de": "Zeitstempel",
+  "fr": "Horodatage",
+  "es": "Marcas de tiempo",
+  "it": "Orario messaggi",
+  "pt": "Horário das mensagens",
+  "ru": "Время сообщений",
+  "pl": "Znaczniki czasu"
+ },
+ "m_input": {
+  "de": "Eingabeleiste (meine Nachrichten übersetzen)",
+  "fr": "Barre de saisie (traduire mes messages)",
+  "es": "Barra de entrada (traducir mis mensajes)",
+  "it": "Barra di input (traduci i miei messaggi)",
+  "pt": "Barra de entrada (traduzir minhas mensagens)",
+  "ru": "Строка ввода (перевод моих сообщений)",
+  "pl": "Pasek wpisywania (tłumaczenie moich wiadomości)"
+ },
+ "m_only": {
+  "de": "Flüstern, Gruppe, Schlachtzug: nur Spieler mit BabelChat",
+  "fr": "Chuchotements, groupe, raid : uniquement joueurs avec BabelChat",
+  "es": "Susurros, grupo, banda: solo jugadores con BabelChat",
+  "it": "Sussurri, gruppo, incursione: solo giocatori con BabelChat",
+  "pt": "Sussurros, grupo, raide: só jogadores com BabelChat",
+  "ru": "Шёпот, группа, рейд: только игроки с BabelChat",
+  "pl": "Szepty, drużyna, rajd: tylko gracze z BabelChat"
+ },
+ "m_reload": {
+  "de": "Tabs aus dem Spiel neu laden",
+  "fr": "Recharger les onglets du jeu",
+  "es": "Recargar pestañas del juego",
+  "it": "Ricarica le schede dal gioco",
+  "pt": "Recarregar abas do jogo",
+  "ru": "Обновить вкладки из игры",
+  "pl": "Odśwież karty z gry"
+ },
+ "m_folder": {
+  "de": "BabelChat-Ordner öffnen (Log, Wörterbuch)",
+  "fr": "Ouvrir le dossier BabelChat (journal, dictionnaire)",
+  "es": "Abrir la carpeta de BabelChat (registro, diccionario)",
+  "it": "Apri la cartella BabelChat (registro, dizionario)",
+  "pt": "Abrir a pasta do BabelChat (registro, dicionário)",
+  "ru": "Открыть папку BabelChat (журнал, словарь)",
+  "pl": "Otwórz folder BabelChat (dziennik, słownik)"
+ },
+ "m_close": {
+  "de": "BabelChat schließen",
+  "fr": "Fermer BabelChat",
+  "es": "Cerrar BabelChat",
+  "it": "Chiudi BabelChat",
+  "pt": "Fechar o BabelChat",
+  "ru": "Закрыть BabelChat",
+  "pl": "Zamknij BabelChat"
+ },
+ "m_plus1": {
+  "de": "Die Tabs folgen deinem Chat im Spiel:",
+  "fr": "Les onglets suivent ton chat du jeu :",
+  "es": "Las pestañas siguen tu chat del juego:",
+  "it": "Le schede seguono la tua chat nel gioco:",
+  "pt": "As abas seguem seu chat no jogo:",
+  "ru": "Вкладки повторяют твой чат в игре:",
+  "pl": "Karty odpowiadają twojemu czatowi w grze:"
+ },
+ "m_plus2": {
+  "de": "Füge dort einen hinzu, /reload, dann:",
+  "fr": "ajoutes-en un là-bas, /reload, puis :",
+  "es": "añade una allí, /reload y luego:",
+  "it": "aggiungine una lì, /reload, poi:",
+  "pt": "adicione uma lá, /reload e depois:",
+  "ru": "добавь вкладку там, сделай /reload, затем:",
+  "pl": "dodaj tam kartę, /reload, potem:"
+ },
+ "m_mymsg": {
+  "de": "Meine Nachrichten übersetzen in:",
+  "fr": "Traduire mes messages en :",
+  "es": "Traducir mis mensajes a:",
+  "it": "Traduci i miei messaggi in:",
+  "pt": "Traduzir minhas mensagens para:",
+  "ru": "Переводить мои сообщения на:",
+  "pl": "Tłumacz moje wiadomości na:"
+ },
+ "ctx_bad": {
+  "de": "Schlechte Übersetzung (zur Prüfung speichern)",
+  "fr": "Mauvaise traduction (enregistrer pour examen)",
+  "es": "Mala traducción (guardar para revisar)",
+  "it": "Traduzione errata (salva per revisione)",
+  "pt": "Tradução ruim (salvar para revisão)",
+  "ru": "Плохой перевод (сохранить для разбора)",
+  "pl": "Zły przekład (zapisz do sprawdzenia)"
+ },
+ "ctx_copy": {
+  "de": "Nachricht kopieren",
+  "fr": "Copier le message",
+  "es": "Copiar el mensaje",
+  "it": "Copia il messaggio",
+  "pt": "Copiar a mensagem",
+  "ru": "Копировать сообщение",
+  "pl": "Kopiuj wiadomość"
+ },
+ "ctx_copy_tr": {
+  "de": "Übersetzung kopieren",
+  "fr": "Copier la traduction",
+  "es": "Copiar la traducción",
+  "it": "Copia la traduzione",
+  "pt": "Copiar a tradução",
+  "ru": "Копировать перевод",
+  "pl": "Kopiuj tłumaczenie"
+ },
+ "hint": {
+  "de": "Nachricht eingeben…",
+  "fr": "Écris un message…",
+  "es": "Escribe un mensaje…",
+  "it": "Scrivi un messaggio…",
+  "pt": "Digite uma mensagem…",
+  "ru": "Напиши сообщение…",
+  "pl": "Napisz wiadomość…"
+ },
+ "paste": {
+  "de": "(Ctrl+V im Spiel)",
+  "fr": "(Ctrl+V dans le jeu)",
+  "es": "(Ctrl+V en el juego)",
+  "it": "(Ctrl+V nel gioco)",
+  "pt": "(Ctrl+V no jogo)",
+  "ru": "(Ctrl+V в игре)",
+  "pl": "(Ctrl+V w grze)"
+ },
+ "dl": {
+  "de": "Lade %s→%s herunter…",
+  "fr": "Téléchargement %s→%s…",
+  "es": "Descargando %s→%s…",
+  "it": "Download %s→%s…",
+  "pt": "Baixando %s→%s…",
+  "ru": "Загрузка %s→%s…",
+  "pl": "Pobieranie %s→%s…"
+ },
+ "ctx_orig": {
+  "de": "Original anzeigen",
+  "fr": "Afficher l'original",
+  "es": "Mostrar original",
+  "it": "Mostra originale",
+  "pt": "Mostrar original",
+  "ru": "Показать оригинал",
+  "pl": "Pokaż oryginał"
+ },
+ "ctx_tr": {
+  "de": "Übersetzung anzeigen",
+  "fr": "Afficher la traduction",
+  "es": "Mostrar traducción",
+  "it": "Mostra traduzione",
+  "pt": "Mostrar tradução",
+  "ru": "Показать перевод",
+  "pl": "Pokaż tłumaczenie"
+ },
+ "tip_orig": {
+  "de": "Original:",
+  "fr": "Original :",
+  "es": "Original:",
+  "it": "Originale:",
+  "pt": "Original:",
+  "ru": "Оригинал:",
+  "pl": "Oryginał:"
+ }
 }

@@ -270,6 +270,7 @@ class App:
             t = tk.Text(self.cv, bd=0, wrap='word', state='disabled', padx=8, pady=5, highlightthickness=0,
                         cursor='arrow', exportselection=False)
             t.bind('<Button-3>', lambda e, t=t: self.context(e, t))
+            t.bind('<Motion>', lambda e, t=t: self.hover_line(e, t)); t.bind('<Leave>', self.tip_hide)
             self.tabs.append({'name': str(w.get('name') or '?'), 'types': set(w.get('types') or []),
                               'chans': {c.split(' - ')[0].lower() for c in (w.get('channels') or [])}, 'text': t, 'new': False})
         self.cur = 0
@@ -556,6 +557,9 @@ class App:
         ent = self.entries.get(eid)
         m = self.menu()
         if ent:
+            if ent.get('out'):
+                other = 'orig' if ent.get('shown') == 'tr' else 'tr'
+                m.add_command(label=self.L('ctx_orig' if other == 'orig' else 'ctx_tr'), command=lambda: self.swap(eid, other))
             m.add_command(label=self.L('ctx_bad'), command=lambda: self.flag_bad(eid))
             if ent.get('out'): m.add_command(label=self.L('ctx_copy_tr'), command=lambda: self.copy(ent['out']))
             m.add_command(label=self.L('ctx_copy'), command=lambda: self.copy(ent['text']))
@@ -568,7 +572,6 @@ class App:
         self.engine.flag(eid, 'bad', text=ent.get('text'), out=ent.get('out'), dst=ent.get('dst'))
         for tab in self.tabs:   # the mark shows: red arrow, underlined line
             t = tab['text']
-            t.tag_configure('a%d' % eid, foreground=BAD); t.tag_raise('a%d' % eid)
             t.tag_configure('e%d' % eid, underline=True)
     def copy(self, s):
         self.root.clipboard_clear(); self.root.clipboard_append(s or '')
@@ -802,35 +805,70 @@ class App:
         pre, _, post = head.partition(NAME_AT)
         parts = [pre, (tag,) + et]
         if NAME_AT in head: parts += ['[' + author + ']', ((self.ctag(ncol) if ncol else tag),) + et]
-        parts += [post + text, (tag,) + et]
+        xt = ('x%d' % eid,) if eid else ()
+        parts += [post, (tag,) + et, text, (tag,) + et + xt]
         marks = []
         for tab in self.targets(typ, chan):
-            mk = self.write(tab, '[' + stamp + '] ', ('stamp',) + et, *parts, mark=want, flag=translate_it)
-            if mk: marks.append((tab['text'], mk))
+            self.write(tab, '[' + stamp + '] ', ('stamp',) + et, *parts, flag=translate_it)
+            marks.append(tab['text'])
         if want:
-            self.entries[eid] = {'text': text, 'out': None, 'dst': self.lang}
+            self.entries[eid] = {'text': text, 'out': None, 'dst': self.lang, 'shown': 'orig', 'tag': tag}
             if len(self.entries) > 5000:
                 for k in list(self.entries)[:1000]: del self.entries[k]
             self.engine.submit({'id': eid, 'text': text, 'dst': self.lang, 'kind': 'in', 'type': typ, 'chan': chan,
                                 'who': author, 'marks': marks, 'tag': tag})
 
     def add_tr(self, job, out):
+        """the translation takes the place of the message text (the original: hover, right click)"""
         if job.get('kind') == 'out': return self.copied(job, out)
         ent = self.entries.get(job['id'])
-        if ent is not None: ent['out'] = out
-        et = 'e%d' % job['id']
-        for t, mk in job['marks']:
+        if ent is None: return
+        ent['out'] = out
+        if out: self.swap(job['id'], 'tr')
+
+    def swap(self, eid, show):
+        """put the translation ('tr') or the original ('orig') into the line of message eid, in every tab"""
+        ent = self.entries.get(eid)
+        if not ent or (show == 'tr' and not ent.get('out')): return
+        ent['shown'] = show
+        new = ent['out'] if show == 'tr' else ent['text']
+        tags = (ent['tag'], 'e%d' % eid, 'x%d' % eid) + (('trd',) if show == 'tr' else ())
+        for tab in self.tabs:
+            t = tab['text']
             try:
-                if out and t.index(mk) != '1.0':   # '1.0': its line was trimmed away meanwhile
-                    at_end = t.yview()[1] >= 0.999
-                    t.configure(state='normal')
-                    t.insert(mk, '\n', (), '↳ ', ('tr', 'arrow', 'a' + et[1:], et), out, ('tr', job['tag'], et))
-                    t.configure(state='disabled')
-                    if at_end: t.see('end')
-                    if t is self.tabs[self.cur]['text'] and not self.tabs[self.cur].get('full'): self.fit()
-                t.mark_unset(mk)
+                r = t.tag_ranges('x%d' % eid)
+                if not r: continue
+                at_end = t.yview()[1] >= 0.999
+                t.configure(state='normal')
+                start = t.index(r[0])
+                t.delete(r[0], r[-1])
+                t.insert(start, new, tags)
+                t.configure(state='disabled')
+                if at_end: t.see('end')
+                if tab is self.tabs[self.cur] and not tab.get('full'): self.fit()
             except tk.TclError:
-                pass   # the tab was rebuilt meanwhile
+                pass
+
+    # ----- the original on hover -----
+    def hover_line(self, e, t):
+        idx = t.index('@%d,%d' % (e.x, e.y))
+        eid = next((int(n[1:]) for n in t.tag_names(idx) if n[:1] == 'x' and n[1:].isdigit()), None)
+        ent = self.entries.get(eid)
+        if not ent or not ent.get('out') or ent.get('shown') != 'tr':
+            self.tip_hide(); return
+        if getattr(self, 'tip_eid', None) == eid: return
+        self.tip_hide(); self.tip_eid = eid
+        self.tip_job = self.root.after(350, lambda: self.tip_show(ent['text'], e.x_root, e.y_root))
+    def tip_show(self, text, x, y):
+        T = THEMES[self.theme]
+        w = self.tip = tk.Toplevel(self.root); w.overrideredirect(True); w.attributes('-topmost', True)
+        tk.Label(w, text=self.L('tip_orig') + ' ' + text, bg=T['menu'], fg=T['text'], font=self.f_chat, wraplength=420,
+                 justify='left', bd=1, relief='solid', padx=6, pady=3).pack()
+        w.geometry('+%d+%d' % (x + 14, y + 16))
+    def tip_hide(self, e=None):
+        if getattr(self, 'tip_job', None): self.root.after_cancel(self.tip_job); self.tip_job = None
+        if getattr(self, 'tip', None): self.tip.destroy(); self.tip = None
+        self.tip_eid = None
 
     def send(self, e=None):
         text = '' if self.ph else self.entry.get().strip()
@@ -850,7 +888,7 @@ class App:
                      if isinstance(c, (list, tuple)) and len(c) >= 2}
             name = names.get(m.group(1), {'1': 'general', '2': 'trade'}.get(m.group(1), ''))
             if name.startswith(('general', 'trade')): return 'en'
-        elif re.match(r'^/(general|trade)', cmd or '', re.I):
+        elif re.match(r'^/(general|trade)\b', cmd or '', re.I):
             return 'en'
         return self.tv.get() if self.tv.get() in LANG_NAME else 'en'
     def copied(self, job, out):
