@@ -134,7 +134,7 @@
 "omw": "on my way",
 "ooc": "out of combat",
 "oog": "out of gas",
-"oom": "out of mana",
+"oom": "I have no mana",
 "os": "off spec",
 "otw": "on the way",
 "peeps": "people",
@@ -211,7 +211,13 @@
 "spot": "slot",
 "spots": "slots",
 "quest run": "group for quests",
-"quest runs": "groups for quests"
+"quest runs": "groups for quests",
+"mountspeed": "mount speed",
+"tp": "teleport",
+"need summ": "need a summon",
+"need summon": "need a summon",
+"lockpicking": "picking locks",
+"8%ms": "8% movement speed"
 },
 "uk": {
 "ага": "так",
@@ -4242,6 +4248,65 @@
 "бег": "прохождение",
 "бега": "прохождения",
 "Резервуар": "Танк"
+},
+"de": {
+"Verkaufen wollen": "Verkaufe",
+"wollen verkaufen": "Verkaufe",
+"Kaufen wollen": "Kaufe",
+"Beschwören": "Beschwörung",
+"wollen kaufen": "Kaufe"
+},
+"fr": {
+"vouloir vendre": "Vends",
+"veut vendre": "Vends",
+"veulent vendre": "Vends",
+"vouloir acheter": "Achète",
+"la morue": "COD",
+"Rouleau de râpage": "Greed Roll",
+"Rouleaux de râpage": "Greed Roll",
+"la dernière fente": "la dernière place",
+"Profondeurs de Blackrock": "Profondeurs de Rochenoire",
+"calque 1": "layer 1",
+"calque 2": "layer 2",
+"calque 3": "layer 3"
+},
+"es": {
+"bacalao": "COD",
+"carreras": "runs",
+"quiere vender": "Vendo",
+"la última ranura": "la última plaza",
+"capa 1": "layer 1",
+"capa 2": "layer 2",
+"capa 3": "layer 3"
+},
+"it": {
+"vogliono vendere": "Vendo",
+"voglia di vendere": "Vendo",
+"Avariato Roll": "Greed Roll",
+"l'ultima slot": "l'ultimo posto",
+"strato 1": "layer 1",
+"strato 2": "layer 2",
+"strato 3": "layer 3"
+},
+"pt": {
+"bacalhau": "COD",
+"quer vender": "Vendo",
+"quer comprar": "Compro",
+"Ganância Roll": "Greed Roll",
+"execuções": "runs",
+"camada 1": "layer 1",
+"camada 2": "layer 2",
+"camada 3": "layer 3",
+"Ganância": "Greed"
+},
+"pl": {
+"dorsz": "COD",
+"chcą sprzedać": "Sprzedam",
+"chcesz sprzedać": "Sprzedam",
+"warstwa 1": "layer 1",
+"warstwa 2": "layer 2",
+"warstwa 3": "layer 3",
+"chciwość": "Greed"
 }
 }
 }
