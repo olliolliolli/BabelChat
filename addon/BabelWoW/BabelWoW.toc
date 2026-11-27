@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: BabelWoW
+## Notes: BabelChat in the game: chat in your own language. Shows who uses BabelChat and their language, explains common MMO phrases, works with the BabelChat program.
+## Author: DarthRev1
+## Version: 0.3.2
+## SavedVariables: BabelWoWDB
+## IconTexture: Interface\AddOns\BabelWoW\icon
+
+Phrases.lua
+Locale.lua
+Core.lua
+Welcome.lua
+ChatExport.lua
+PixelLink.lua

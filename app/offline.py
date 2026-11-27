@@ -1,0 +1,226 @@
+"""BabelChat offline translator: Argos Translate models (open, MIT/CC) run with
+ctranslate2 + sentencepiece only. No key, no limit, no internet after the
+model is downloaded. Other pairs go through English (de -> en -> uk).
+
+Game terms are protected: set MMO phrases (lfg, inv, wts ...) are never
+translated, slang is normalized to plain English first (хил -> healer) and
+names like Strat or Deadmines are kept as they are."""
+import os, re, json, zipfile, threading, urllib.request
+
+LANGS = ['en', 'uk', 'de', 'fr', 'es', 'it', 'pt', 'ru', 'pl']
+APPDIR = os.path.join(os.environ.get('APPDATA', '.'), 'BabelChat', 'models')
+INDEX = 'https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json'
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---------- what never gets translated ----------
+# set MMO phrases understood by everyone: a message made only of these is shown as is
+SET_PHRASES = set('''lfg lfm wts wtb wtt inv invite pls plz ty thx thanks np gg wp brb afk oom omw ok k lol
+lmao rofl gl hf glhf ty4 tyvm grats gz gratz cya bb sry sorry pst pm whisper w lf tank heal healer dps
+dd rdy ready go wipe pull res rez summ summon need greed pass loot ninja aoe cc buff debuff mt ot hp mana
+xp ilvl bis cd cds kek ez re hi hello hey yo sup o/ :) :( :d xd'''.split())
+# names and terms kept as written (protected inside a sentence)
+KEEP = set('''tank heal healer dps dd aoe cc mt ot bis ilvl xp hp lfg lfm wts wtb wtt inv pls
+strat strath scholo scholomance brd lbrs ubrs dm mc ony zg bwl aq naxx sm rfc rfk rfd uld zf st mara
+deadmines wc vc sfk bfd gnomer'''.split())
+# slang -> plain English before translating (per source language)
+SLANG = {
+ 'ru': {'хил': 'healer', 'хилер': 'healer', 'танк': 'tank', 'дд': 'dps', 'дпс': 'dps', 'данж': 'dungeon',
+        'инст': 'dungeon', 'го': 'lets go', 'пати': 'group', 'пт': 'group', 'лут': 'loot', 'шмот': 'gear',
+        'вайп': 'wipe', 'пул': 'pull', 'кач': 'leveling', 'ап': 'level up', 'нид': 'need', 'грид': 'greed',
+        'плиз': 'please', 'пж': 'please', 'спс': 'thanks', 'мертвые копи': 'Deadmines', 'копи': 'Deadmines'},
+ 'uk': {'хіл': 'healer', 'хілер': 'healer', 'танк': 'tank', 'дд': 'dps', 'данж': 'dungeon', 'го': 'lets go',
+        'паті': 'group', 'лут': 'loot', 'шмот': 'gear', 'вайп': 'wipe', 'пул': 'pull', 'кач': 'leveling',
+        'пліз': 'please', 'спс': 'thanks', 'дяк': 'thanks'},
+ 'de': {'runde': 'run', 'heiler': 'healer', 'tank': 'tank', 'gruppe': 'group', 'dd': 'dps'},
+ 'pl': {'hil': 'healer', 'healer': 'healer', 'tank': 'tank', 'grupa': 'group', 'dzięki': 'thanks'},
+}
+
+# ---------- language detection (short chat lines) ----------
+STOP = {
+ 'en': 'the and you is are for to of in it that this have with what who anyone need sell buy where how can',
+ 'de': 'der die das und ist ich du nicht mit wer wie was ein eine noch auch hat brauchen suche',
+ 'fr': 'le la les et est je tu pas avec qui que une des pour cherche besoin vends merci',
+ 'es': 'el la los las y es yo tu no con que una para busco necesito vendo gracias quien donde',
+ 'it': 'il lo la gli e che non con per una sono cerco serve vendo grazie chi dove',
+ 'pt': 'o a os as e que não com uma para eu você procuro preciso vendo obrigado quem onde',
+ 'pl': 'i w nie na się że jest do co jak kto mam szukam potrzebny sprzedam dzięki gdzie',
+}
+STOP = {k: set(v.split()) for k, v in STOP.items()}
+def detect(text):
+    t = text.lower()
+    if re.search('[а-яёіїєґ]', t):
+        if re.search('[іїєґ]', t): return 'uk'
+        if re.search('[ыэъё]', t): return 'ru'
+        return 'ru'
+    if re.search('[ąćęłńśźż]', t): return 'pl'
+    if re.search('[äöüß]', t): return 'de'
+    if re.search('[ãõç]', t): return 'pt'
+    if re.search('[ñ¿¡]', t): return 'es'
+    words = re.findall(r"[a-zàâéèêëîïôùûœ']+", t)
+    best, score = 'en', 0
+    for lang, sw in STOP.items():
+        s = sum(1 for w in words if w in sw)
+        if s > score: best, score = lang, s
+    if score == 0 and re.search('[àâéèêëîïôùûœ]', t): return 'fr'
+    return best
+
+# the user's corrections (BabelChat's dictionary.json), set by set_user():
+# slang {src: {word: english}}, keep {words}, fix {dst: [(find, replace)]},
+# exact {dst: {message: translation}}, set {words understood by everyone}
+USER = {'slang': {}, 'keep': set(), 'fix': {}, 'exact': {}, 'set': set()}
+_keep_rx = None
+def set_user(u):
+    global USER, _keep_rx
+    USER = u; _keep_rx = None
+def keep_rx():
+    global _keep_rx
+    if _keep_rx is None:
+        words = KEEP | USER['keep']
+        _keep_rx = re.compile(r'(?i)\b(' + '|'.join(sorted(map(re.escape, words), key=len, reverse=True)) + r')\b')
+    return _keep_rx
+def exact_key(text): return re.sub(r'\s+', ' ', text.strip().lower())
+
+def is_set_phrase(text):
+    words = re.findall(r"[\w/:()']+", text.lower())
+    return bool(words) and all(w in SET_PHRASES or w in USER['set'] or w.isdigit() for w in words)
+
+# ---------- models ----------
+_index, _models, _lock = None, {}, threading.Lock()
+def _get_index():
+    global _index
+    if _index is None:
+        _index = json.load(urllib.request.urlopen(INDEX, timeout=30))
+    return _index
+def model_dir(a, b): return os.path.join(APPDIR, f'{a}_{b}')
+def have(a, b): return os.path.isdir(os.path.join(model_dir(a, b), 'model'))
+def download(a, b, progress=None):
+    """Download the a->b Argos package (~100 MB) into the app folder."""
+    if have(a, b): return True
+    pkg = next((p for p in _get_index() if p['from_code'] == a and p['to_code'] == b), None)
+    if not pkg: return False
+    os.makedirs(APPDIR, exist_ok=True)
+    tmp = model_dir(a, b) + '.argosmodel'
+    ok = False
+    for url in pkg['links']:   # several mirrors; some refuse plain clients
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 BabelChat'})
+            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, 'wb') as f:
+                while True:
+                    chunk = r.read(1 << 20)
+                    if not chunk: break
+                    f.write(chunk)
+                    if progress: progress(f.tell())
+            ok = True; break
+        except Exception:
+            continue
+    if not ok: return False
+    with zipfile.ZipFile(tmp) as z:
+        root = z.namelist()[0].split('/')[0]
+        z.extractall(APPDIR + '/_x')
+    os.replace(os.path.join(APPDIR, '_x', root), model_dir(a, b))
+    os.remove(tmp)
+    return True
+def _load(a, b):
+    with _lock:
+        if (a, b) not in _models:
+            import ctranslate2
+            from argostranslate.tokenizer import SentencePieceTokenizer, BPETokenizer
+            d = model_dir(a, b)
+            sp = os.path.join(d, 'sentencepiece.model')
+            tok = SentencePieceTokenizer(sp) if os.path.exists(sp) else BPETokenizer(os.path.join(d, 'bpe.model'), a, b)
+            meta = json.load(open(os.path.join(d, 'metadata.json'), encoding='utf-8'))
+            _models[(a, b)] = (ctranslate2.Translator(os.path.join(d, 'model'), device='cpu', inter_threads=1, intra_threads=2),
+                               tok, meta.get('target_prefix') or '')
+        return _models[(a, b)]
+def _mt(text, a, b):
+    tr, tok, prefix = _load(a, b)
+    toks = tok.encode(text)
+    tp = [[prefix]] if prefix else None
+    res = tr.translate_batch([toks], target_prefix=tp, beam_size=2, max_decoding_length=256)
+    out = res[0].hypotheses[0]
+    if prefix and out and out[0] == prefix: out = out[1:]
+    return tok.decode(out).strip()
+
+def pairs_needed(src, dst):
+    if src == dst: return []
+    if 'en' in (src, dst): return [(src, dst)]
+    return [(src, 'en'), ('en', dst)]
+
+# ---------- translate a chat message ----------
+# game names (items, quests, NPCs from the ATT database) stay in English
+NAMES = set()
+for _p in (os.path.join(getattr(__import__('sys'), '_MEIPASS', HERE), 'names.json'), os.path.join(HERE, 'names.json')):
+    if os.path.exists(_p):
+        NAMES = set(json.load(open(_p, encoding='utf-8'))); break
+# only these stay untouched at the start / end of a message ("wts ... 5g pst")
+EDGE = set('wts wtb wtt lfg lfm lf pst pm w/ inv pls plz ty thx lf1m lf2m lf3m lf4m'.split())
+
+def _protect_names(t, kept):
+    """Longest game names first; a name counts only when it is written with a
+    capital letter (so ordinary words that are also quest names stay text)."""
+    words = re.findall(r"\S+", t)
+    out, i = [], 0
+    while i < len(words):
+        hit = 0
+        for n in range(min(6, len(words) - i), 0, -1):
+            span = words[i:i + n]
+            key = re.sub(r"[^\w' :-]", '', ' '.join(span)).lower().strip()
+            if key in NAMES and (span[0][:1].isupper() or n >= 2):
+                hit = n; break
+        if hit:
+            trail = re.search(r"[^\w']+$", words[i + hit - 1])
+            name = ' '.join(words[i:i + hit])
+            if trail: name = name[:-len(trail.group(0))]
+            kept.append(name); out.append(f'#{len(kept) - 1}' + (trail.group(0) if trail else '')); i += hit
+        else:
+            out.append(words[i]); i += 1
+    return ' '.join(out)
+
+def translate(text, dst, src=None, trace=None):
+    """Returns the translation, or None when nothing should be shown
+    (same language, set phrase, no model). trace (a dict) gets every step for the
+    translation journal: src, norm (text sent to the model), pivot (the English in
+    between), kept (protected names), why (ok / the reason there is no translation)."""
+    tr = trace if trace is not None else {}
+    if not text: tr['why'] = 'empty'; return None
+    ex = USER['exact'].get(dst, {}).get(exact_key(text))
+    if ex:   # a ready translation from the dictionary
+        tr['src'] = src or detect(text); tr['why'] = 'exact'; return ex
+    if is_set_phrase(text): tr['why'] = 'set phrase'; return None
+    src = src or detect(text); tr['src'] = src
+    if src == dst: tr['why'] = 'same language'; return None
+    words = text.split()
+    i, j = 0, len(words)
+    def fixed(w):
+        w2 = re.sub(r"[^\w'/]", '', w.lower())
+        return w2 in EDGE or bool(re.fullmatch(r'\d+[gsc]?|x\d+|\d+x', w2))
+    while i < j and fixed(words[i]): i += 1
+    while j > i and fixed(words[j - 1]): j -= 1
+    if i == j: tr['why'] = 'only trade words'; return None
+    head, tail = ' '.join(words[:i]), ' '.join(words[j:])
+    t = ' '.join(words[i:j])
+    kept = []
+    t = _protect_names(t, kept)
+    # slang -> English words, longest first (the user's dictionary wins)
+    slang = dict(SLANG.get(src, {})); slang.update(USER['slang'].get(src, {}))
+    for k in sorted(slang, key=len, reverse=True):
+        t = re.sub(r'(?i)(?<![\w])' + re.escape(k) + r'(?![\w])', lambda m, v=slang[k]: v, t)
+    def prot(m):
+        kept.append(m.group(0)); return f'#{len(kept) - 1}'
+    t = keep_rx().sub(prot, t)
+    tr['norm'], tr['kept'] = t, list(kept)
+    if not re.sub(r'#\d+|[\W_]', '', t):   # only names / numbers left: nothing to translate
+        tr['why'] = 'only names'; return None
+    for a, b in pairs_needed(src, dst):
+        if not have(a, b): tr['why'] = 'no model'; return None
+        t = _mt(t, a, b)
+        if b == 'en' and dst != 'en': tr['pivot'] = t
+    for k, w in enumerate(kept):
+        t = re.sub(rf'#\s*{k}(?!\d)', lambda m, w=w: w, t)
+    out = ' '.join(x for x in (head, t, tail) if x)
+    # the user's fixes in the finished text (whole words when the key is a word)
+    for k, v in USER['fix'].get(dst, []):
+        rx = (r'(?<!\w)' if k[:1].isalnum() else '') + re.escape(k) + (r'(?!\w)' if k[-1:].isalnum() else '')
+        out = re.sub('(?i)' + rx, lambda m, v=v: v, out)
+    tr['why'] = 'ok'
+    return out
