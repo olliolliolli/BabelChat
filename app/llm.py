@@ -114,11 +114,13 @@ class Server:
 
 # ----- the prompt -----
 EXAMPLES = {
- 'uk': [('WTS Summon Services to Tanaris, Winterspring /W me for Invite -Price 2g', 'Продам саммон у Tanaris і Winterspring, пишіть у пп — кину інвайт. Ціна 2г'),
+ 'uk': [('selling Summon Services to Tanaris, Winterspring /W me for Invite -Price 2g', 'Продам саммон у Tanaris і Winterspring, пишіть у пп — кину інвайт. Ціна 2г'),
+        ('want to buy darna portal', 'Куплю портал у Darnassus'), ('want to buy [Arcanite Bar] x5, pst', 'Куплю [Arcanite Bar] x5, пишіть'),
         ('LF tank for RFC', 'Шукаємо танка в RFC'), ('need 1 more heal for UBRS, pst', 'Треба ще одного хіла в UBRS, пишіть'),
         ('LF2M dps for BRD runs', 'Шукаємо ще двох дд на проходи BRD'),
         ('кто идет в мертвые копи, нужен хил', 'Хто йде в Deadmines? Потрібен хіл')],
- 'ru': [('WTS Summon Services to Tanaris, Winterspring /W me for Invite -Price 2g', 'Продам саммон в Танарис и Зимние Ключи, пишите в лс — кину инвайт. Цена 2з'),
+ 'ru': [('selling Summon Services to Tanaris, Winterspring /W me for Invite -Price 2g', 'Продам саммон в Танарис и Зимние Ключи, пишите в лс — кину инвайт. Цена 2з'),
+        ('want to buy darna portal', 'Куплю портал в Дарнас'),
         ('LF tank for RFC', 'Ищем танка в Огненную пропасть'), ('need 1 more heal for UBRS, pst', 'Нужен ещё один хил в ВЧГ, пишите')],
 }
 def system_prompt(dst, notes):

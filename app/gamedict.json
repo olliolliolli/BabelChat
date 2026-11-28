@@ -221,7 +221,8 @@
 "/w me": "write to me",
 "w/ me": "write to me",
 "for invite": "for an invite",
-"cod": "cash on delivery"
+"cod": "cash on delivery",
+"tips appreciated": "tips are welcome"
 },
 "uk": {
 "ага": "так",
@@ -4249,6 +4250,76 @@
 "pt": "summons",
 "ru": "саммоны",
 "pl": "summons"
+},
+"bracer": {
+"uk": "наручі",
+"de": "Armschiene",
+"fr": "brassards",
+"es": "brazales",
+"it": "bracciali",
+"pt": "braçadeiras",
+"ru": "наручи",
+"pl": "karwasze"
+},
+"bracers": {
+"uk": "наручі",
+"de": "Armschiene",
+"fr": "brassards",
+"es": "brazales",
+"it": "bracciali",
+"pt": "braçadeiras",
+"ru": "наручи",
+"pl": "karwasze"
+},
+"tip": {
+"uk": "чайові",
+"de": "Trinkgeld",
+"fr": "pourboire",
+"es": "propina",
+"it": "mancia",
+"pt": "gorjeta",
+"ru": "чаевые",
+"pl": "napiwek"
+},
+"tips": {
+"uk": "чайові",
+"de": "Trinkgeld",
+"fr": "pourboire",
+"es": "propina",
+"it": "mancia",
+"pt": "gorjeta",
+"ru": "чаевые",
+"pl": "napiwek"
+},
+"lockbox": {
+"uk": "скринька",
+"de": "Schließkassette",
+"fr": "coffret",
+"es": "caja fuerte",
+"it": "forziere",
+"pt": "cofre",
+"ru": "сундучок",
+"pl": "szkatułka"
+},
+"lockboxes": {
+"uk": "скриньки",
+"de": "Schließkassetten",
+"fr": "coffrets",
+"es": "cajas fuertes",
+"it": "forzieri",
+"pt": "cofres",
+"ru": "сундучки",
+"pl": "szkatułki"
+},
+"Drowned City": {
+"uk": "Drowned City",
+"de": "Drowned City",
+"fr": "Drowned City",
+"es": "Drowned City",
+"it": "Drowned City",
+"pt": "Drowned City",
+"ru": "Drowned City",
+"pl": "Drowned City"
 }
 },
 "fix": {

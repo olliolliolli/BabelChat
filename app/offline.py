@@ -175,7 +175,7 @@ GAME_FIX = {l: sorted(d.items(), key=lambda p: -len(p[0])) for l, d in (GAME.get
 TERMS = set('healer heal heals dps tank tanks aggro threat buff buffs debuff debuffs mob mobs loot wipe pull rez res summon '
             'summons cooldown cd aoe cc boss trash add adds kite enchanter enchanting enchant mats crit spec gear raid '
             'dungeon instance guild mage mages warrior warriors priest priests rogue rogues hunter hunters '
-            'warlock warlocks druid druids shaman shamans paladin paladins'.split())
+            'warlock warlocks druid druids shaman shamans paladin paladins bracer bracers tip tips lockbox lockboxes'.split())
 # abbreviations (DM, IF, ST, SW) are words too ("dm me", "if", "1st"): only written in capitals they are names
 ABBR = {k for k in GAME['glossary'] if k.isupper() and len(k) <= 5}
 # Places (dungeons, raids, zones, cities) keep the English name for languages the game has no

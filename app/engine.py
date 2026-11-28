@@ -11,6 +11,8 @@ eat the CPU), a cache answers repeated messages at once, and two files in
   ready translations of whole messages). Saved file = used within seconds, no restart."""
 import os, json, time, queue, threading, datetime
 import offline, llm, re
+# 'sell' in the reader's languages (a buying message must not come out as selling)
+SELL_WORDS = re.compile(r'(?i)прода|verkauf|\bvend|sprzeda')
 
 APP = os.path.join(os.environ.get('APPDATA', '.'), 'BabelChat')
 DICT_P = os.path.join(APP, 'dictionary.json')
@@ -140,7 +142,15 @@ class Engine:
         src = offline.detect(text); trace['src'] = src
         if src == dst or (src == 'cyr' and dst in ('uk', 'ru')): trace['why'] = 'same language'; return None
         notes = offline.hints(text, dst)
-        out = llm.translate(self.llm, text, dst, notes)
+        # WTB / WTS / WTT in plain words: the model kept turning "WTB" (buying) into "selling"
+        plain = re.sub(r'(?i)\bwtb\b', 'want to buy', text)
+        plain = re.sub(r'(?i)\bwts\b', 'selling', plain)
+        plain = re.sub(r'(?i)\bwtt\b', 'want to trade', plain)
+        out = llm.translate(self.llm, plain, dst, notes)
+        buying = re.search(r'(?i)\b(wtb|buying|want to buy)\b', text) and not re.search(r'(?i)\b(wts|selling)\b', text)
+        if buying and SELL_WORDS.search(out):
+            out = llm.translate(self.llm, plain, dst, notes + ['The author wants to BUY, not to sell.'])
+            if SELL_WORDS.search(out): return False
         # names and abbreviations in capitals (DM, BRD, RFC) must survive: one more try, then the plain translator
         caps = set(re.findall(r'(?<![A-Za-z])[A-Z]{2,5}(?![A-Za-z])', text)) & offline.ABBR
         lost = [c for c in caps if c not in out and (offline.GLOSS.get(c.lower()) or {}).get(dst, c) not in out]
