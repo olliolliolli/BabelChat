@@ -12,6 +12,9 @@ DIR = os.path.join(APP, 'llm')
 BIN = os.path.join(DIR, 'bin')
 MODEL = os.path.join(DIR, 'gemma-3-4b-it-Q4_K_M.gguf')
 MODEL_URL = 'https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf'
+# a bigger teacher for the overnight training data (the 4B model stays the live translator); ~8 GB of video memory
+TEACHER = os.path.join(DIR, 'gemma-3-12b-it-Q4_K_M.gguf')
+TEACHER_URL = 'https://huggingface.co/ggml-org/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf'
 RELEASES = 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20'
 NAMES = {'en': 'English', 'uk': 'Ukrainian', 'de': 'German', 'fr': 'French', 'es': 'Spanish', 'it': 'Italian',
          'pt': 'Brazilian Portuguese', 'ru': 'Russian', 'pl': 'Polish'}
@@ -80,15 +83,16 @@ def _tie_to_us(pid):
     return job
 
 class Server:
-    def __init__(self):
+    def __init__(self, model=None):
         self.proc, self.port, self.job, self.lock = None, None, None, threading.Lock()
+        self.model = model or MODEL
 
     def start(self):
         STATUS['state'] = 'starting'
         exe = server_exe()
         for gpu in (99, 0):   # the whole model on the video card; if that fails, the processor
             s = socket.socket(); s.bind(('127.0.0.1', 0)); self.port = s.getsockname()[1]; s.close()
-            args = [exe, '-m', MODEL, '--host', '127.0.0.1', '--port', str(self.port), '-ngl', str(gpu), '-c', '2048',
+            args = [exe, '-m', self.model, '--host', '127.0.0.1', '--port', str(self.port), '-ngl', str(gpu), '-c', '2048',
                     '--threads', '4', '--parallel', '1', '--no-webui']
             self.proc = subprocess.Popen(args, cwd=os.path.dirname(exe), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                          creationflags=0x08000000)   # CREATE_NO_WINDOW
@@ -106,8 +110,8 @@ class Server:
         STATUS['state'] = 'failed'
         return False
 
-    def ask(self, messages, max_tokens=200):
-        body = json.dumps({'messages': messages, 'temperature': 0.2, 'top_p': 0.9, 'max_tokens': max_tokens}).encode()
+    def ask(self, messages, max_tokens=200, temperature=0.2):
+        body = json.dumps({'messages': messages, 'temperature': temperature, 'top_p': 0.9, 'max_tokens': max_tokens}).encode()
         req = urllib.request.Request('http://127.0.0.1:%d/v1/chat/completions' % self.port, body, {'Content-Type': 'application/json'})
         with self.lock, urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)['choices'][0]['message']['content'].strip()
@@ -118,10 +122,13 @@ EXAMPLES = {
         ('want to buy darna portal', 'Куплю портал у Darnassus'), ('want to buy [Arcanite Bar] x5, pst', 'Куплю [Arcanite Bar] x5, пишіть'),
         ('LF tank for RFC', 'Шукаємо танка в RFC'), ('need 1 more heal for UBRS, pst', 'Треба ще одного хіла в UBRS, пишіть'),
         ('LF2M dps for BRD runs', 'Шукаємо ще двох дд на проходи BRD'),
-        ('кто идет в мертвые копи, нужен хил', 'Хто йде в Deadmines? Потрібен хіл')],
+        ('кто идет в мертвые копи, нужен хил', 'Хто йде в Deadmines? Потрібен хіл'),
+        ('lol that wipe was my fault, sorry guys', 'лол, той вайп через мене, вибачте'),
+        ('anyone know when the server restarts?', 'хтось знає, коли рестарт сервера?')],
  'ru': [('selling Summon Services to Tanaris, Winterspring /W me for Invite -Price 2g', 'Продам саммон в Танарис и Зимние Ключи, пишите в лс — кину инвайт. Цена 2з'),
         ('want to buy darna portal', 'Куплю портал в Дарнас'),
-        ('LF tank for RFC', 'Ищем танка в Огненную пропасть'), ('need 1 more heal for UBRS, pst', 'Нужен ещё один хил в ВЧГ, пишите')],
+        ('LF tank for RFC', 'Ищем танка в Огненную пропасть'), ('need 1 more heal for UBRS, pst', 'Нужен ещё один хил в ВЧГ, пишите'),
+        ('lol that wipe was my fault, sorry guys', 'лол, этот вайп из-за меня, сорян')],
 }
 def system_prompt(dst, notes):
     lang = NAMES[dst]
@@ -129,6 +136,8 @@ def system_prompt(dst, notes):
          'the way a native %s-speaking player would type it in game chat: short, casual and natural, with the gamer slang %s '
          'players really use, the same tone, no extra words. Keep player names, item names in [brackets], numbers and prices '
          '(2g, 50s) as they are; every place name, abbreviation and number of the message must be in your answer. Never explain, never add quotes or notes: answer with the translated message only.') % (lang, lang, lang)
+    s += ('\nMost messages are ordinary talk between players, not trade: translate exactly what is written, '
+          'never add items, names, prices or offers that are not in the message.')
     if notes: s += '\nUse these names and terms:\n' + '\n'.join(notes)
     return s
 

@@ -32,6 +32,8 @@ BASE = {
  'set_only_tip': ('Messages from players without the addon stay as they are. BabelChat sees new players with the addon after /reload.',
                   'Повідомлення гравців без аддона лишаються як є. BabelChat побачить нових гравців з аддоном після /reload.'),
  'set_welcome': ('Show the welcome screen', 'Показати привітання'),
+ 'set_share': ('Share the collected chat (without names) to improve the translation', 'Ділитися зібраним чатом (без імен), щоб покращувати переклад'),
+ 'set_share_tip': ('Only public channels, guild and group; never whispers. Player names are removed. You can turn it off at any time.', 'Лише загальні канали, гільдія й група; шепіт ніколи. Імена гравців прибираються. Вимкнути можна будь-коли.'),
  'tip_left': ('Left click: settings', 'Лівий клік: налаштування'),
  'tip_right': ('Right click: on / off', 'Правий клік: увімкнути / вимкнути'),
  'tip_drag': ('Drag: move the button', 'Перетягни, щоб пересунути кнопку'),

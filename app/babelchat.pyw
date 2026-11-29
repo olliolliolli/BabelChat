@@ -50,6 +50,34 @@ def read_saved():
     except Exception:
         m = re.search(r'\["lang"\]\s*=\s*"(\w+)"', src)
         return {'lang': m.group(1)} if m else {}
+SHARE_DIR = os.path.join(APP, 'share')
+SHARE_CODES = re.compile(r'\|c\w{8}|\|cn[^:|]*:|\|r|\|H[^|]*\|h|\|h|\|T[^|]*\|t')
+def export_share(db):
+    """The player's consent (addon setting): the collected chat becomes an anonymous package to improve the
+    translation - no authors, only the date, player names inside the text replaced with <player>."""
+    rows = db.get('collect') or []
+    if isinstance(rows, dict): rows = list(rows.values())
+    names = sorted({str(r.get('a') or '').split('-')[0] for r in rows if isinstance(r, dict) and r.get('a')}, key=len, reverse=True)
+    names = [n for n in names if len(n) > 2]
+    names_rx = re.compile(r'\b(' + '|'.join(map(re.escape, names)) + r')\b', re.I) if names else None
+    os.makedirs(SHARE_DIR, exist_ok=True)
+    out = os.path.join(SHARE_DIR, 'chat.jsonl')
+    have = set()
+    if os.path.exists(out):
+        for line in open(out, encoding='utf-8'):
+            try: have.add(json.loads(line)['k'])
+            except Exception: pass
+    with open(out, 'a', encoding='utf-8') as f:
+        for r in rows:
+            if not isinstance(r, dict) or not r.get('m'): continue
+            m = re.sub(r'\s+', ' ', SHARE_CODES.sub('', str(r['m']))).strip()
+            if names_rx: m = names_rx.sub('<player>', m)
+            k = re.sub(r'\d+', '#', m.lower())
+            if not m or k in have: continue
+            have.add(k)
+            day = time.strftime('%Y-%m-%d', time.localtime(r.get('t') or 0))
+            chan = re.sub(r'^\d+\. | - .*| \d+$', '', str(r.get('c') or ''))
+            f.write(json.dumps({'k': k, 'd': day, 'c': chan, 'm': m}, ensure_ascii=False) + '\n')
 def norm_name(n): return re.sub(r'\s+', ' ', str(n or '').split('-')[0]).strip().lower()
 def to_hex(v):
     """a chat colour from the addon: [r, g, b] as 0-255 (or 0-1) -> #rrggbb, None if odd"""
@@ -239,6 +267,7 @@ class App:
         if ou != CFG.get('only_users_addon'):
             CFG['only_users_addon'] = CFG['only_users'] = ou; changed = True
         if changed: save_cfg()
+        if db.get('shareCollect') and not DEMO: export_share(db)   # the player agreed in the addon
         return changed
 
     def watch_saved(self):

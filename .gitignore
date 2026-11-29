@@ -5,3 +5,4 @@ dist/
 *.spec
 *.ttf
 names.json
+train/data/

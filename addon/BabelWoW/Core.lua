@@ -7,7 +7,7 @@
 -- translation is done by the BabelChat program on the PC.
 local ADDON, ns = ...
 local PREFIX = "BabelWoW"
-local VER = "0.3.5"
+local VER = "0.3.6"
 ns.VER = VER
 local ICON = "|TInterface\\AddOns\\BabelWoW\\icon:12:12|t"
 local LOCALE = {enUS = "en", enGB = "en", deDE = "de", frFR = "fr", esES = "es", esMX = "es", itIT = "it", ptBR = "pt", ptPT = "pt", ruRU = "ru", plPL = "pl"}
@@ -207,6 +207,13 @@ openWindow = function()
     win.note = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     win.note:SetPoint("TOPLEFT", 50, y + 10); win.note:SetWidth(360); win.note:SetJustifyH("LEFT")
     y = y - 30
+    -- sharing the collected chat to train BabelChat's translator: only with the player's consent (off by default)
+    win.sh = check("set_share", function() return DB.shareCollect == true end, function(v) DB.shareCollect = v end)
+    win.sh:SetScript("OnEnter", function(self)
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(L("set_share"), 1, 1, 1, true)
+      GameTooltip:AddLine(L("set_share_tip"), .8, .8, .8, true); GameTooltip:Show()
+    end)
+    win.sh:SetScript("OnLeave", function() GameTooltip:Hide() end)
     win.wb = CreateFrame("Button", nil, win, "UIPanelButtonTemplate")
     win.wb:SetSize(220, 24); win.wb:SetPoint("TOPLEFT", 18, y)
     win.wb:SetScript("OnClick", function() win:Hide(); if ns.ShowWelcome then ns.ShowWelcome() end end)
@@ -215,7 +222,7 @@ openWindow = function()
       self.title:SetText(L("set_title"))
       self.head:SetText(L("set_lang"))
       for l, b in pairs(self.btns) do b:SetChecked(l == myLang()) end
-      for _, c in ipairs({self.en, self.hc, self.ou}) do c.label:SetText(L(c.key)); c:SetChecked(c.get()) end
+      for _, c in ipairs({self.en, self.hc, self.ou, self.sh}) do c.label:SetText(L(c.key)); c:SetChecked(c.get()) end
       self.note:SetText(L("set_only_tip"))
       self.wb:SetText(L("set_welcome"))
     end

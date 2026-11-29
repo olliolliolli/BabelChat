@@ -159,6 +159,7 @@ class Engine:
             if any(c not in out and (offline.GLOSS.get(c.lower()) or {}).get(dst, c) not in out for c in lost): return False
         # item names [in brackets] stay exactly as in the game; and the answer must really be another language
         if any(b not in out for b in re.findall(r'\[[^\]]+\]', text)): return False
+        if any(b not in text for b in re.findall(r'\[[^\]]+\]', out)): return False   # an [item] the author never wrote
         if offline.detect(out) == src and src != 'en' and dst != src: return False
         for k, v in offline.USER['fix'].get(dst, []):   # the user's own corrections still apply
             out = re.sub('(?i)' + re.escape(k), lambda m, v=v: v, out)
