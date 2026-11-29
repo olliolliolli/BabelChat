@@ -33,7 +33,11 @@ BASE = {
                   'Повідомлення гравців без аддона лишаються як є. BabelChat побачить нових гравців з аддоном після /reload.'),
  'set_welcome': ('Show the welcome screen', 'Показати привітання'),
  'set_share': ('Share the collected chat (without names) to improve the translation', 'Ділитися зібраним чатом (без імен), щоб покращувати переклад'),
- 'set_share_tip': ('Only public channels, guild and group; never whispers. Player names are removed. You can turn it off at any time.', 'Лише загальні канали, гільдія й група; шепіт ніколи. Імена гравців прибираються. Вимкнути можна будь-коли.'),
+ 'set_share_tip': ('Only public channels, guild and group; never whispers. Player names are removed. You can turn it off at any time. revaddons.com/babelchat/privacy', 'Лише загальні канали, гільдія й група; шепіт ніколи. Імена гравців прибираються. Вимкнути можна будь-коли. revaddons.com/babelchat/privacy'),
+ 'm_install': ('Install ID: %s (click to copy)', 'ID встановлення: %s (клік — копіювати)'),
+ 'm_delshare': ('Delete my shared data', 'Видалити мої надіслані дані'),
+ 'msg_deleted': ('Shared data deleted: %d', 'Надіслані дані видалено: %d'),
+ 'msg_delerr': ('Could not delete: %s', 'Не вдалося видалити: %s'),
  'tip_left': ('Left click: settings', 'Лівий клік: налаштування'),
  'tip_right': ('Right click: on / off', 'Правий клік: увімкнути / вимкнути'),
  'tip_drag': ('Drag: move the button', 'Перетягни, щоб пересунути кнопку'),
@@ -70,7 +74,7 @@ BASE = {
  'paste': ('(Ctrl+V in game)', '(Ctrl+V у грі)'),
  'dl': ('Downloading %s→%s…', 'Завантаження %s→%s…'),
 }
-APP_KEYS = {k for k in BASE if k.startswith(('m_', 'ctx_')) or k in ('hint', 'paste', 'dl', 'tip_orig', 'dl_llm', 'llm_start')}
+APP_KEYS = {k for k in BASE if k.startswith(('m_', 'ctx_')) or k in ('hint', 'paste', 'dl', 'tip_orig', 'dl_llm', 'llm_start', 'msg_deleted', 'msg_delerr')}
 
 def table():
     other = json.load(open(os.path.join(HERE, 'i18n.json'), encoding='utf-8'))

@@ -477,12 +477,48 @@
   "pl": "Udostępniaj zebrany czat (bez imion), aby ulepszyć tłumaczenie"
  },
  "set_share_tip": {
-  "de": "Nur öffentliche Kanäle, Gilde und Gruppe; Flüstern nie. Spielernamen werden entfernt. Du kannst es jederzeit ausschalten.",
-  "fr": "Seulement les canaux publics, la guilde et le groupe ; jamais les chuchotements. Les noms des joueurs sont retirés. Tu peux l'arrêter à tout moment.",
-  "es": "Solo canales públicos, hermandad y grupo; nunca susurros. Se quitan los nombres de los jugadores. Puedes desactivarlo cuando quieras.",
-  "it": "Solo canali pubblici, gilda e gruppo; mai i sussurri. I nomi dei giocatori vengono rimossi. Puoi disattivarlo quando vuoi.",
-  "pt": "Só canais públicos, guilda e grupo; nunca sussurros. Os nomes dos jogadores são removidos. Você pode desligar quando quiser.",
-  "ru": "Только общие каналы, гильдия и группа; шёпот никогда. Имена игроков удаляются. Можно выключить в любой момент.",
-  "pl": "Tylko kanały publiczne, gildia i drużyna; nigdy szepty. Imiona graczy są usuwane. Możesz to wyłączyć w każdej chwili."
+  "de": "Nur öffentliche Kanäle, Gilde und Gruppe; Flüstern nie. Spielernamen werden entfernt. Du kannst es jederzeit ausschalten. revaddons.com/babelchat/privacy",
+  "fr": "Seulement les canaux publics, la guilde et le groupe ; jamais les chuchotements. Les noms des joueurs sont retirés. Tu peux l'arrêter à tout moment. revaddons.com/babelchat/privacy",
+  "es": "Solo canales públicos, hermandad y grupo; nunca susurros. Se quitan los nombres de los jugadores. Puedes desactivarlo cuando quieras. revaddons.com/babelchat/privacy",
+  "it": "Solo canali pubblici, gilda e gruppo; mai i sussurri. I nomi dei giocatori vengono rimossi. Puoi disattivarlo quando vuoi. revaddons.com/babelchat/privacy",
+  "pt": "Só canais públicos, guilda e grupo; nunca sussurros. Os nomes dos jogadores são removidos. Você pode desligar quando quiser. revaddons.com/babelchat/privacy",
+  "ru": "Только общие каналы, гильдия и группа; шёпот никогда. Имена игроков удаляются. Можно выключить в любой момент. revaddons.com/babelchat/privacy",
+  "pl": "Tylko kanały publiczne, gildia i drużyna; nigdy szepty. Imiona graczy są usuwane. Możesz to wyłączyć w każdej chwili. revaddons.com/babelchat/privacy"
+ },
+ "m_install": {
+  "de": "Installations-ID: %s (Klick = kopieren)",
+  "fr": "ID d'installation : %s (clic = copier)",
+  "es": "ID de instalación: %s (clic = copiar)",
+  "it": "ID installazione: %s (clic = copia)",
+  "pt": "ID da instalação: %s (clique = copiar)",
+  "ru": "ID установки: %s (клик — копировать)",
+  "pl": "ID instalacji: %s (klik = kopiuj)"
+ },
+ "m_delshare": {
+  "de": "Meine geteilten Daten löschen",
+  "fr": "Supprimer mes données partagées",
+  "es": "Borrar mis datos compartidos",
+  "it": "Elimina i miei dati condivisi",
+  "pt": "Excluir meus dados compartilhados",
+  "ru": "Удалить мои отправленные данные",
+  "pl": "Usuń moje udostępnione dane"
+ },
+ "msg_deleted": {
+  "de": "Geteilte Daten gelöscht: %d",
+  "fr": "Données partagées supprimées : %d",
+  "es": "Datos compartidos borrados: %d",
+  "it": "Dati condivisi eliminati: %d",
+  "pt": "Dados compartilhados excluídos: %d",
+  "ru": "Отправленные данные удалены: %d",
+  "pl": "Usunięto udostępnione dane: %d"
+ },
+ "msg_delerr": {
+  "de": "Löschen fehlgeschlagen: %s",
+  "fr": "Échec de la suppression : %s",
+  "es": "No se pudo borrar: %s",
+  "it": "Eliminazione non riuscita: %s",
+  "pt": "Não foi possível excluir: %s",
+  "ru": "Не удалось удалить: %s",
+  "pl": "Nie udało się usunąć: %s"
  }
 }

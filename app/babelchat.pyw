@@ -9,7 +9,7 @@ typing, Enter and every command stay in the game. Optional input bar: type in yo
 the translation is copied to the clipboard - paste it in the game (Enter, Ctrl+V)."""
 import os, re, sys, json, glob, time, queue, threading, tkinter as tk
 from tkinter import font as tkfont
-import bc_art, bc_i18n, engine, offline, pixlink, llm
+import bc_art, bc_i18n, engine, offline, pixlink, llm, share
 
 VERSION = '0.4.0'
 APP = os.path.join(os.environ.get('APPDATA', '.'), 'BabelChat')
@@ -267,7 +267,10 @@ class App:
         if ou != CFG.get('only_users_addon'):
             CFG['only_users_addon'] = CFG['only_users'] = ou; changed = True
         if changed: save_cfg()
-        if db.get('shareCollect') and not DEMO: export_share(db)   # the player agreed in the addon
+        if db.get('shareCollect') and not DEMO:   # the player agreed in the addon
+            export_share(db); share.install_id(CFG); save_cfg()
+            if not getattr(self, 'sharing', False):
+                self.sharing = True; threading.Thread(target=self.share_loop, daemon=True).start()
         return changed
 
     def watch_saved(self):
@@ -563,6 +566,9 @@ class App:
         m.add_separator()
         m.add_command(label=self.L('m_reload'), command=self.reload_tabs)
         m.add_command(label=self.L('m_folder'), command=self.open_folder)
+        if CFG.get('install_id'):   # sharing: the anonymous id and deleting what was sent (privacy page)
+            m.add_command(label=self.L('m_install') % CFG['install_id'][:8] + '…', command=lambda: self.copy(CFG['install_id']))
+            m.add_command(label=self.L('m_delshare'), command=self.delete_shared)
         m.add_command(label=self.L('m_close'), command=self.quit)
         m.tk_popup(x, y)
     def plus_menu(self, e):
@@ -582,6 +588,18 @@ class App:
         m.tk_popup(x, y)
     def put_text(self, s):
         self.focus_input(); self.hint(False); self.entry.insert('insert', s)
+    def share_loop(self):
+        while True:
+            try:
+                if self.db.get('shareCollect'): share.send(os.path.join(SHARE_DIR, 'chat.jsonl'), CFG, VERSION, save_cfg)
+            except Exception: pass
+            time.sleep(share.EVERY)
+    def delete_shared(self):
+        def go():
+            try: msg = self.L('msg_deleted') % share.delete(CFG)
+            except Exception as e: msg = self.L('msg_delerr') % str(e)[:60]
+            self.q.put(('note', msg))
+        threading.Thread(target=go, daemon=True).start()
     def open_folder(self):
         try: os.startfile(APP)
         except Exception: pass
@@ -720,6 +738,7 @@ class App:
                     if kind == 'msg':
                         if not self.link_live(): self.show(data)   # the log only while the pixel link is silent
                     elif kind == 'link': self.on_link(data)
+                    elif kind == 'note': self.write(self.tabs[self.cur], data, 'sent')
                     elif kind == 'old': self.show(data, translate_it=False)
                     elif kind == 'tr': self.add_tr(*data)
                 except Exception:
